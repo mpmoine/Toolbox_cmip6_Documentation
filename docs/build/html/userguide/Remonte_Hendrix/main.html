@@ -1,0 +1,404 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>How to download data from hendrix? &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="remonte_hendrix tutorial-1 : using manual mode" href="man_example.html" />
+    <link rel="prev" title="Introduction:" href="../introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Get data from hendrix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#manual-mode">Manual mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#manual-mode-short-tutorial">Manual mode: short tutorial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="man_example.html">Manual mode example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pool-mode">Pool mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pool-mode-short-tutorial">Pool mode: short tutorial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="pool_example.html">Pool mode example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Build_Mapfiles/main.html">Build mapfiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_Publish/main.html">Publish on ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+      <li>How to download data from hendrix?</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Remonte_Hendrix/main.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="how-to-download-data-from-hendrix">
+<h1>How to download data from hendrix?<a class="headerlink" href="#how-to-download-data-from-hendrix" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="principle">
+<h2>Principle<a class="headerlink" href="#principle" title="Permalink to this headline">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Remonte_Hendrix</span></code>  is a set of shell scripts used at Cerfacs to transfer data (CNRM-CM6/ESM2 model output) from Meteo-France HCP archive (<code class="docutils literal notranslate"><span class="pre">hendrix</span></code>) to Cerfacs storages (<code class="docutils literal notranslate"><span class="pre">nemo</span></code> or <code class="docutils literal notranslate"><span class="pre">scylla</span></code> scratch spaces).</p>
+<ul class="simple">
+<li><p>It is designed to transfer large amount of data, possibly in parallel</p></li>
+<li><p>Data downloaded correspond to a user wish list (possibly all data)</p></li>
+</ul>
+<p>Given that connexion to hendrix is only possible through the FTP protocol (without any smart FTP like GridFTP installed on hendrix side), Remonte_Hendrix mimics some functionalities of the classical ssh transfer protocols like <code class="docutils literal notranslate"><span class="pre">rsync</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>when transfer is interrupted (<em>alt. finished</em>) and restarted (<em>alt. extended</em>), it only transfers the files that are missing on the target side (i.e. at Cerfacs)</p></li>
+<li><p>it detects, shelves, and automatically reloads corrupted files</p></li>
+<li><p>if transferring data from a simulation that is not yet finished, end date of a given file name may change with time (in case of append writting); an option enables to remove local remaining files that do not longer exist on hendrix</p></li>
+</ul>
+</div></blockquote>
+<p>2 modes are available for data download from hendrix:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ref-section-remonte-hendrix-man-mode"><span class="std std-ref">Manual mode</span></a> (one command per task)</p></li>
+<li><p><a class="reference internal" href="#ref-section-remonte-hendrix-pool-mode"><span class="std std-ref">Pool mode</span></a> (a list of transfer tasks is build and regularly consumed until depletion by an automate)</p></li>
+</ul>
+</div>
+<div class="section" id="prerequisits">
+<h2>Prerequisits<a class="headerlink" href="#prerequisits" title="Permalink to this headline">¶</a></h2>
+<p>Data on hendrix (NetCDF files) are supposed to be stored under a leaf directory named <code class="docutils literal notranslate"><span class="pre">iox/output/</span></code> (source directory)</p>
+<p>Data are primarily received in a subdirectory named <code class="docutils literal notranslate"><span class="pre">ARRIVING</span></code> that is a subdirectory of the target directory you will specify to the script.</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>If you are about to complete a data archive (target directory) that was not generated with this script (or with an old version of this latter), you have to create manually the <code class="docutils literal notranslate"><span class="pre">ARRIVING</span></code> subdirectory and move there the already present netCDF files one folder above.</p>
+</div>
+<p>Connect to scylla (<em>alt. nemo</em>) transfer node <code class="docutils literal notranslate"><span class="pre">scylla-ftp[1-2]</span></code> (<em>alt.</em> <code class="docutils literal notranslate"><span class="pre">nemoglobc[1-4]</span></code>) switch to Remonte_Hendrix source directory. Example bellow on <code class="docutils literal notranslate"><span class="pre">scylla-ftp1</span></code>:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh scylla-ftp1
+<span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Remonte_Hendrix
+</pre></div>
+</div>
+<p>Assuming that you installed the <code class="docutils literal notranslate"><span class="pre">ToolBox_cmip6</span></code> sources under <code class="docutils literal notranslate"><span class="pre">$HOME/CMIP6</span></code>.</p>
+</div>
+<div class="section" id="manual-mode">
+<span id="ref-section-remonte-hendrix-man-mode"></span><h2>Manual mode<a class="headerlink" href="#manual-mode" title="Permalink to this headline">¶</a></h2>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p>Doc: a sentence to tell what manual mode is</p>
+</div>
+<dl class="simple">
+<dt>This mode is recommended:</dt><dd><ul class="simple">
+<li><p>To get familiar with the tool, understand how it works and test it works correctly</p></li>
+<li><p>To use when you have data from few simulations to download</p></li>
+</ul>
+</dd>
+<dt>Advantage:</dt><dd><ul class="simple">
+<li><p>User <em>can</em> supervise the process (f.e.: can customize the “answers” cf. infra)</p></li>
+</ul>
+</dd>
+<dt>Disadvantage:</dt><dd><ul class="simple">
+<li><p>User <em>must</em> supervise the process (check if running or not, relaunch when interrupted,…)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Allowed command line options are described when invoking the help:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./remonte_hendrix -h
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">usage ./remonte_hendrix  -b -s [SIMULATION, mandatory] -e [EXPERIMENT] -g [GROUP, mandatory], -d [DECADE, mandatory if not -l option] -v [VARIABLE] -t [TABLE]</span>
+<span class="go">                         -i [IGNORED_PATTERNS] -l [LIST_OF_VARTAB] -m [MULTIPLE_FILES] -a [ACCOUNT] -f [FILE_FORMAT] -o [OUTPUT_DIR]</span>
+<span class="go">                         -x [COMMAND_ON_CERFACS_LIST] -p [POSTPRO]</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">* -b                    : Batch launch mode to redirect standard outputs (stdout and stderr) in the log file</span>
+<span class="go">* -s [SIMULATION]       : Simulation name, both local at cerfacs *AND* remote on hendrix *IF* EXPERIMENT is not provided</span>
+<span class="go">                        : If you want to have a local name different from the remote one, then use EXPERIMENT</span>
+<span class="go">* -e [EXPERIMENT]       : Remote simulation name on hendrix</span>
+<span class="go">* -g [GROUP]            : Group name, both local at cerfacs *AND* remote on hendrix</span>
+<span class="go">* -d [DECADE]           : The decade to dowload on 3 digits, e.g. 195</span>
+<span class="go">                        : Mandatory only if LIST_OF_VARTAB or MULTILE_FILES is not provided</span>
+<span class="go">* -v [VARIABLE]         : If you want to download only one variable, e.g. tas</span>
+<span class="go">* -t [TABLE]            : If you want to download only the variables of a given table, e.g. Omon, *mon</span>
+<span class="go">                        : You can use a pattern to filter in several tables e.g.&#39;*mon*&#39; will download Amon, Omon, LImon, etc.</span>
+<span class="go">                        : Can be used jointly with VARIABLE to restrict the download to only one variable of one table</span>
+<span class="go">* -i [IGNORED_PATTERNS] : To filter out one or several given pattern(s) of file names, e.g. &#39;_Prim*_&#39; or &#39;_None _HOM&#39;</span>
+<span class="go">* -l [LIST_OF_VARTAB]   : If you want to download only the files matching a list of var_tbl patterns provide them in an external file</span>
+<span class="go">                        : Provide only the file &lt;prefix&gt;; the file is expected in local input/ directory and named &lt;prefix&gt;_list.txt</span>
+<span class="go">                        : You can  also write a pattern in this external file, e.g. tas_*, *_*mon, *_*</span>
+<span class="go">                        : This option is not compatible with VARIABLE and TABLE options, nor with MULTIPLE_FILES</span>
+<span class="go">* -m [MULTIPLE_FILES]   : If you want to download a list od identified files provide them in an external file</span>
+<span class="go">                        : Provide only the file &lt;prefix&gt;; the file is expected in local input/ directory and named &lt;prefix&gt;_list.txt</span>
+<span class="go">                        : This option is not compatible with VARIABLE and TABLE options, nor with LIST_OF_VARTAB</span>
+<span class="go">* -a [ACCOUNT]          : Hendrix acount on which the simulation is stored, e.g. cgie005</span>
+<span class="go">* -f [FILE_FORMAT]      : If data is in a special format; for now only special &#39;CREG&#39; supported e.g. CREG25_02_1m_grid_U_uos_grid_U_1995-1999.nc</span>
+<span class="go">                        : The default is CMIP6 format e.g. tas_Amon_CNRM-CM6-1_highresSST-present_r21i1p1f2_gr_195001-201412.nc</span>
+<span class="go">* -o [OUTPUT_DIR]       : To let you choice the local root directory where to store the downloaded data</span>
+<span class="go">                        : Default root directory is /scratch/globc/dcom on nemo and /data/scratch/globc/dcom on scylla</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">                                               - FOLLOWING OPTIONS ARE FOR EXPERT USAGE ONLY -</span>
+<span class="go">* -x [COMMAND_ON_CERFACS_LIST] : set the command to pass on list_cerfacs before comparing to list_hendrix, e.g. &#39;sed -i -e &#39;s/f2_/f1_/g&#39;&#39;</span>
+<span class="go">* -p [POSTPRO_ARGS]     : set the postprocessing (fix_forcing_index) extra arguments, e.g. &#39;-f 2 -o r1i1p1f1 -n r1i1p1f2 -p r1i1p1f2&#39;</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go"> At execution, data will be downloaded from SOURCE to TARGET directory:</span>
+<span class="go"> SOURCE (on hendrix): &gt; ~ACCOUNT/GROUP/SIMULATION/iox/output (if EXPERIMENT not provided)</span>
+<span class="go">                    : &gt; ~ACCOUNT/GROUP/EXPERIMENT/iox/output (if EXPERIMENT is provided)</span>
+<span class="go"> TARGET (at cerfacs): &gt; /scratch/globc/dcom/GROUP/SIMULATION (default on nemoglobc4)</span>
+<span class="go">                    : &gt; /data/scratch/globc/dcom/GROUP/SIMULATION (default on scylla-ftp1 and scylla-ftp2)</span>
+<span class="go">                    : &gt; OUTPUT_DIR/SIMULATION (if OUTPUT_DIR is provided)</span>
+<span class="go"> !!! CAUTION !!!    : If working with -d option, you can run several jobs for different decades at the same time for a given simulation.</span>
+<span class="go"> !!! CAUTION !!!    : If working with -l option, you must run only one job at the same time for a given simulation.</span>
+<span class="go"> !!! CAUTION !!!    : If working with -l option, -v, -t and -i options are not used, the whole list is treated.</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>The -d [DECADE] option is depreciated, prefer the use of -l [LIST_OF_VARTAB]</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>-s [SIMULATION], -g [GROUP] and -a [ACCOUNT] are mandatory arguments</p>
+<p>-l [LIST_OF_VARTAB] (also called “wish-list”) and -o [OUTPUT_DIR] are recommended</p>
+</div>
+<p>But don’t take the risk of headaches right now with this, let’s take a simple example to see how it works…</p>
+<div class="section" id="manual-mode-short-tutorial">
+<h3>Manual mode: short tutorial<a class="headerlink" href="#manual-mode-short-tutorial" title="Permalink to this headline">¶</a></h3>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="man_example.html">Manual mode example</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="section" id="pool-mode">
+<span id="ref-section-remonte-hendrix-pool-mode"></span><h2>Pool mode<a class="headerlink" href="#pool-mode" title="Permalink to this headline">¶</a></h2>
+<div class="admonition-todo admonition" id="id2">
+<p class="admonition-title">Todo</p>
+<p>Doc: a sentence to tell what pool mode is</p>
+</div>
+<dl class="simple">
+<dt>This mode is Recommended :</dt><dd><ul class="simple">
+<li><p>When you have data to download from a large number of simulations</p></li>
+<li><p>Even with different wish lists each (in such case use “append in the pool”, cf. infra)</p></li>
+</ul>
+</dd>
+<dt>Advantage:</dt><dd><ul class="simple">
+<li><p>User can forget about the supervision of its processes (apart from one point, see “Caution” bellow). The supervision is continuously running until the list of the pool is entirely treated.</p></li>
+<li><p>It enables to run several jobs in parallel (12 by default)</p></li>
+</ul>
+</dd>
+<dt>Disadvantage:</dt><dd><ul class="simple">
+<li><p>From my point of view none… Provided that user have checked at the beginning that it does what he expects…</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>An up to now unresolved issue is that the automatic supervision can sometimes “think” the download process for a given simulation is currently running, whereas it is not and dot not relaunch as expected (a manual curation tip is given infra)</p>
+</div>
+<div class="section" id="pool-mode-short-tutorial">
+<h3>Pool mode: short tutorial<a class="headerlink" href="#pool-mode-short-tutorial" title="Permalink to this headline">¶</a></h3>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pool_example.html">Pool mode example</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="man_example.html" class="btn btn-neutral float-right" title="remonte_hendrix tutorial-1 : using manual mode" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../introduction.html" class="btn btn-neutral float-left" title="Introduction:" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

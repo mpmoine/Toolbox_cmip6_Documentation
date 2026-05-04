@@ -1,0 +1,541 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>remonte_hendrix tutorial-1 : using manual mode &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="remonte_hendrix tutorial-2 : using pool mode" href="pool_example.html" />
+    <link rel="prev" title="How to download data from hendrix?" href="main.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="main.html">Get data from hendrix</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="main.html#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="main.html#manual-mode">Manual mode</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="main.html#manual-mode-short-tutorial">Manual mode: short tutorial</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Manual mode example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#pool-mode">Pool mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Build_Mapfiles/main.html">Build mapfiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_Publish/main.html">Publish on ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+          <li><a href="main.html">How to download data from hendrix?</a> &raquo;</li>
+        
+      <li>remonte_hendrix tutorial-1 : using manual mode</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Remonte_Hendrix/man_example.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="remonte-hendrix-tutorial-1-using-manual-mode">
+<h1>remonte_hendrix tutorial-1 : using manual mode<a class="headerlink" href="#remonte-hendrix-tutorial-1-using-manual-mode" title="Permalink to this headline">¶</a></h1>
+<p><em>Let’s say we want to download data (netCDF output files) from Aurelien’s ScenarioMIP ssp585 first member.</em></p>
+<p>His results are stored on hendrix under:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output
+</pre></div>
+</div>
+<p>And store them locally on scylla, under :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/scratch/globc/$USER/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2
+</pre></div>
+</div>
+<p>In this case, arguments to pass to remonte_hendrix are:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ACCOUNT] = linea
+[SIMULATION] = CNRM-CM6-1_ssp585_r1i1p1f2
+[GROUP] = CMIP6/ScenarioMIP
+[OUTPUT_DIR] = /data/scratch/globc/$USER/demo/CMIP6/ScenarioMIP
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The [OUTPUT_DIR] will be automatically created for you, you don’t have to care about it.</p>
+</div>
+<p>Now let’s say we want to download <code class="docutils literal notranslate"><span class="pre">tas_Amon</span></code> and <code class="docutils literal notranslate"><span class="pre">sos_Omon</span></code> from Aurelien’s simulation. To do so, we have to …</p>
+<div class="section" id="write-a-wish-list-file">
+<h2>1. Write a wish-list file<a class="headerlink" href="#write-a-wish-list-file" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Remonte_Hendrix
+<span class="gp">    $</span> cat &lt;&lt; END &gt; input/aurelien_list.txt
+<span class="go">    &gt; tas_Amon</span>
+<span class="go">    &gt; sos_Omon</span>
+<span class="go">    &gt; END</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Wish-list file must be stored under the <code class="docutils literal notranslate"><span class="pre">input/</span></code> source subdirectory and its name must match the pattern <code class="docutils literal notranslate"><span class="pre">&lt;SOMETHING&gt;_list.txt</span></code></p>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>The use of wildcard character ‘*’ is no longer supported is wish-list enumeration</p>
+</div>
+</div>
+<div class="section" id="launch-remonte-hendrix">
+<h2>2. Launch remonte_hendrix<a class="headerlink" href="#launch-remonte-hendrix" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./remonte_hendrix -s CNRM-CM6-1_ssp585_r1i1p1f2 -g CMIP6/ScenarioMIP -a linea -o /data/scratch/globc/<span class="nv">$USER</span>/demo/CMIP6/ScenarioMIP -l aurelien
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt; CNRM-CM6-1
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt;  ssp585
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">Ready to get data from Hendrix : ~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output</span>
+<span class="go">And to copy them at Cerfacs    : /data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/ARRIVING</span>
+
+<span class="go">Log directory is  here    : /data/scratch/globc/moine/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+<span class="go">Working directory is here : /data/scratch/globc/moine/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+
+<span class="go">Search for pattern :</span>
+<span class="go">Only get files matching var_table provided in : /data/home/globc/moine/CMIP6/ToolBox_cmip6/Remonte_Hendrix/input/aurelien_list.txt</span>
+<span class="go">But ignores        :</span>
+<span class="go">Command applied on list_cerfacs  :</span>
+<span class="go">Postprocessing applied  :</span>
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt; interactive mode
+<span class="go">1. OK to go on with that ? (y/n)</span>
+<span class="go">y</span>
+
+<span class="go">2. Do you want to restore local (cerfacs) not-netcdf files ? (y/n)  -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">n</span>
+<span class="go">3. Do you want to refresh local (cerfacs) list of files ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">4. Do you want to refresh remote (hendrix) list of files ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">5. Do you want to get the size of the remote (hendrix) files ? (y/n) -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">n</span>
+<span class="go">6. Do you want to start to get the complement now ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">7. Do you want to remove excedentary local (cerfacs) files now ? (y/n)</span>
+<span class="go">n</span>
+<span class="go">ls: cannot access ./ARRIVING/*.nc: No such file or directory</span>
+<span class="go">ls: cannot access ./TO_VALIDATE/*.nc: No such file or directory</span>
+<span class="go">/data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/TMP_WORK</span>
+<span class="go">+ HOST=hendrix.meteo.fr</span>
+<span class="go">+ PATH=&#39;~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output&#39;</span>
+<span class="go">+ filter=&#39;*_*.nc&#39;</span>
+<span class="go">+ OUTLIST=/data/scratch/globc/moine/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r1i1p1f2/list_hendrix_CNRM-CM6-1_ssp585_r1i1p1f2_anytime_FULL.out</span>
+<span class="go">+ /usr/bin/ftp hendrix.meteo.fr</span>
+<span class="go">Trying 137.129.242.2...</span>
+<span class="go">Interactive mode off.</span>
+<span class="go">-------------------------------------------------------------------------------</span>
+<span class="go">anytime : There is 0 not-netcdf files to restore at cerfacs.</span>
+<span class="go">anytime : There is 2 additionnal files to get from hendrix (above included if you aswered yes to question 2).</span>
+<span class="go">Start the transfer for anytime ...</span>
+<span class="go">anytime : There is 0 files to remove from cerfacs that are no longer on hendrix.</span>
+<span class="go">-------------------------------------------------------------------------------</span>
+
+<span class="go">Status before starting the transfer:</span>
+<span class="go">   - nb_files on hendrix : 2</span>
+<span class="go">   - nb_files at cerfacs : 0</span>
+</pre></div>
+</div>
+<div class="section" id="what-to-answer-to-the-7-questions">
+<h3>What to answer to the 7 questions?<a class="headerlink" href="#what-to-answer-to-the-7-questions" title="Permalink to this headline">¶</a></h3>
+<ul class="simple">
+<li><p>Question 1: ask for confirmation that the information above (what remonte_hendrix is about to do) are exact and that you agree to continue</p></li>
+<li><p>Question 2: depreciated, always answer ‘n’</p></li>
+<li><p>Question 3: ask for updating the list of files matching with the request (wish-list) that are possibly present locally (at cerfacs)</p></li>
+<li><p>Question 4: ask for updating the list of files matching with the request (wish-list) that are present remotely (at hendrix)</p></li>
+<li><p>Question 5: depreciated, always answer ‘n’</p></li>
+<li><p>Question 6: ask to start the download now</p></li>
+<li><p>Question 7: generally answer ‘n’ (only useflul if you previousely downloaded the same wish-list while the simulation was not finished)</p></li>
+</ul>
+<p>Once answered, you can see that the script first query hendrix to identify the data files corresponding to your request (here 2 files found, one for <code class="docutils literal notranslate"><span class="pre">tas_Amon</span></code>, the other for <code class="docutils literal notranslate"><span class="pre">sos_Omon</span></code>), compares to what you already have at cerfacs (here 0 files) and get the complement (here the 2 files).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>“dry-run”: if not sure, you can start with replying ‘n’ to Question 6 and have a look at the file containing the list of netCDF files the script is about to get from hendrix by having a look to the work files as explained bellow.</p>
+</div>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p>Doc: explain what to check in the work file</p>
+</div>
+</div>
+</div>
+<div class="section" id="check-that-the-transfer-is-ongoing">
+<h2>3. Check that the transfer is ongoing<a class="headerlink" href="#check-that-the-transfer-is-ongoing" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ps xjf --user $USER
+PPID    PID   PGID    SID TTY       TPGID STAT   UID   TIME COMMAND
+     1 359567 359297 280600 pts/0    359581 S     5018   0:00 /bin/bash /data/home/globc/moine/CMIP6/ToolBox_cmip6/Remonte_Hendrix/get_files_hendrix ~linea/
+359567 359572 359297 280600 pts/0    359581 S     5018   0:00  \_ /usr/bin/ftp hendrix.meteo.fr
+</pre></div>
+</div>
+<p>The suprocess <code class="docutils literal notranslate"><span class="pre">get_files_hendrix</span></code> called by <code class="docutils literal notranslate"><span class="pre">remonte_hendrix</span></code> is running, itself starting the <code class="docutils literal notranslate"><span class="pre">ftp</span> <span class="pre">hendrix.meteo.fr</span></code> protocol.</p>
+<p>User can check that requested data are arriving in the target (output) directory:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/scratch/globc/<span class="nv">$USER</span>/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2
+<span class="gp">$</span> ls
+<span class="go">ARRIVING  list_subdirs.tmp  TMP_WORK</span>
+<span class="go">ls ARRIVING/</span>
+<span class="go">sos_Omon_CNRM-CM6-1_ssp585_r1i1p1f2_gn_201501-201512.nc  tas_Amon_CNRM-CM6-1_ssp585_r1i1p1f2_gr_201501-201512.nc</span>
+</pre></div>
+</div>
+<p>the 2 expected files are being dowloaded and hosted temporarilly in the <code class="docutils literal notranslate"><span class="pre">ARRIVING</span></code> directory.</p>
+</div>
+<div class="section" id="check-that-transfer-is-completed">
+<h2>4. Check that transfer is completed<a class="headerlink" href="#check-that-transfer-is-completed" title="Permalink to this headline">¶</a></h2>
+<p>If no more processes are running, re-launch the same command. What we want this turn is only update the list of local files.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You don’t need to update the remote list of files since the wish-list remains unchanged.</p>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Remonte_Hendrix
+<span class="gp">    $</span> ./remonte_hendrix -s CNRM-CM6-1_ssp585_r1i1p1f2 -g CMIP6/ScenarioMIP -a linea -o /data/scratch/globc/<span class="nv">$USER</span>/demo/CMIP6/ScenarioMIP -l aurelien
+<span class="go">    &gt;&gt;&gt; DBG &gt;&gt;&gt; CNRM-CM6-1</span>
+<span class="go">    &gt;&gt;&gt; DBG &gt;&gt;&gt;  ssp585</span>
+<span class="go">    -----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">    Ready to get data from Hendrix : ~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output</span>
+<span class="go">    And to copy them at Cerfacs    : /data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/ARRIVING</span>
+
+<span class="go">    Log directory is  here    : /data/scratch/globc/moine/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+<span class="go">    Working directory is here : /data/scratch/globc/moine/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+
+<span class="go">    Search for pattern :</span>
+<span class="go">    Only get files matching var_table provided in : /data/home/globc/moine/Remonte_Hendrix/input/aurelien_list.txt</span>
+<span class="go">    But ignores        :</span>
+<span class="go">    Command applied on list_cerfacs  :</span>
+<span class="go">    Postprocessing applied  :</span>
+<span class="go">    -----------------------------------------------------------------------------------------------------------------------------------------------</span>
+
+<span class="go">    &gt;&gt;&gt; DBG &gt;&gt;&gt; interactive mode</span>
+<span class="go">    1. OK to go on with that ? (y/n)</span>
+<span class="go">    y</span>
+
+<span class="go">    2. Do you want to restore local (cerfacs) not-netcdf files ? (y/n)  -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">    n</span>
+<span class="go">    3. Do you want to refresh local (cerfacs) list of files ? (y/n)</span>
+<span class="go">    y</span>
+<span class="go">    4. Do you want to refresh remote (hendrix) list of files ? (y/n)</span>
+<span class="go">    n</span>
+<span class="go">    5. Do you want to get the size of the remote (hendrix) files ? (y/n) -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">    n</span>
+<span class="go">    6. Do you want to start to get the complement now ? (y/n)</span>
+<span class="go">    n</span>
+<span class="go">    7. Do you want to remove excedentary local (cerfacs) files now ? (y/n)</span>
+<span class="go">    n</span>
+<span class="go">    /data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/TMP_WORK</span>
+<span class="go">    -------------------------------------------------------------------------------</span>
+<span class="go">    anytime : There is 0 not-netcdf files to restore at cerfacs.</span>
+<span class="go">    anytime : There is 0 additionnal files to get from hendrix (above included if you aswered yes to question 2).</span>
+<span class="go">    anytime : There is 0 files to remove from cerfacs that are no longer on hendrix.</span>
+<span class="go">    -------------------------------------------------------------------------------</span>
+
+<span class="go">    Status before starting the transfer:</span>
+<span class="go">       - nb_files on hendrix : 2</span>
+<span class="go">       - nb_files at cerfacs : 2</span>
+
+<span class="go">    INFO: PROCESS FINISHED.</span>
+</pre></div>
+</div>
+<p>Here we see that we have as many files at cerfacs than on hendrix. The wish-list have been correctly downloaded.</p>
+<p>On the output directory side, the picture is as follows:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/scratch/globc/<span class="nv">$USER</span>/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2
+<span class="gp">$</span> ls *
+<span class="go">list_subdirs.tmp  sos_Omon_CNRM-CM6-1_ssp585_r1i1p1f2_gn_201501-201512.nc  tas_Amon_CNRM-CM6-1_ssp585_r1i1p1f2_gr_201501-201512.nc</span>
+
+<span class="go">ARRIVING:</span>
+
+<span class="go">TMP_WORK:</span>
+<span class="go">sos_Omon_CNRM-CM6-1_ssp585_r1i1p1f2_gn_201501-201512.nc  tas_Amon_CNRM-CM6-1_ssp585_r1i1p1f2_gr_201501-201512.nc</span>
+
+<span class="go">TO_VALIDATE:</span>
+<span class="go">corrupted  detect_corrupted_files.sh</span>
+
+<span class="go">VALIDATED:</span>
+<span class="go">sos_Omon_CNRM-CM6-1_ssp585_r1i1p1f2_gn_201501-201512.nc  tas_Amon_CNRM-CM6-1_ssp585_r1i1p1f2_gr_201501-201512.nc</span>
+</pre></div>
+</div>
+<p>We see that 2 other folders were created: <code class="docutils literal notranslate"><span class="pre">TO_VALIDATE</span></code> and <code class="docutils literal notranslate"><span class="pre">VALIDATED</span></code>. Once the download is finished in <code class="docutils literal notranslate"><span class="pre">ARRIVING</span></code> folder, received data are moved into <code class="docutils literal notranslate"><span class="pre">TO_VALIDATE/</span></code> directory, and then controlled (corrupted file detection). If correct, they are moved into <code class="docutils literal notranslate"><span class="pre">VALIDATED/</span></code> and symbolic links are created at the current floor.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>if one or several netCDF file had been detected as corrupted (empty, not correctly closed, uncomplete), they would have been automatically isolated into <code class="docutils literal notranslate"><span class="pre">TO_VALIDATE/corrupted/</span></code> and automatically downloaded at the next try</p>
+</div>
+<p>Once download finished, a <code class="docutils literal notranslate"><span class="pre">.DONE</span></code> empty flag file is created in the log/ directory:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/scratch/globc/<span class="nv">$USER</span>/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r1i1p1f2
+<span class="gp">$</span> ls -1
+<span class="go">remonte_hendrix_CNRM-CM6-1_ssp585_r1i1p1f2_anytime_aurelien.DONE</span>
+<span class="go">remonte_hendrix_CNRM-CM6-1_ssp585_r1i1p1f2_anytime_aurelien.log</span>
+</pre></div>
+</div>
+<p><em>Now let’s say your first wish list was incomplete and you want now to  also download ``psl_Amon``:</em></p>
+</div>
+<div class="section" id="append-the-previous-wish-list-and-remove-the-done-flag-file">
+<h2>5. Append the previous wish-list and remove the .DONE flag file<a class="headerlink" href="#append-the-previous-wish-list-and-remove-the-done-flag-file" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Remonte_Hendrix
+<span class="gp">    $</span> <span class="nb">echo</span> psl_Amon &gt; input/aurelien_list.txt
+<span class="gp">    $</span> /data/scratch/globc/<span class="nv">$USER</span>/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r1i1p1f2
+<span class="gp">    $</span> rm remonte_hendrix_CNRM-CM6-1_ssp585_r1i1p1f2_anytime_aurelien.DONE
+</pre></div>
+</div>
+</div>
+<div class="section" id="launch-remonte-hendrix-again">
+<h2>6. Launch remonte_hendrix again<a class="headerlink" href="#launch-remonte-hendrix-again" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./remonte_hendrix -s CNRM-CM6-1_ssp585_r1i1p1f2 -g CMIP6/ScenarioMIP -a linea -o /data/scratch/globc/<span class="nv">$USER</span>/demo/CMIP6/ScenarioMIP -l aurelien
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt; CNRM-CM6-1
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt;  ssp585
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">Ready to get data from Hendrix : ~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output</span>
+<span class="go">And to copy them at Cerfacs    : /data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/ARRIVING</span>
+
+<span class="go">Log directory is  here    : /data/scratch/globc/moine/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+<span class="go">Working directory is here : /data/scratch/globc/moine/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r1i1p1f2</span>
+
+<span class="go">Search for pattern :</span>
+<span class="go">Only get files matching var_table provided in : /data/home/globc/moine/Remonte_Hendrix/input/aurelien_list.txt</span>
+<span class="go">But ignores        :</span>
+<span class="go">Command applied on list_cerfacs  :</span>
+<span class="go">Postprocessing applied  :</span>
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+
+<span class="gp">&gt;</span>&gt;&gt; DBG &gt;&gt;&gt; interactive mode
+<span class="go">1. OK to go on with that ? (y/n)</span>
+<span class="go">y</span>
+
+<span class="go">2. Do you want to restore local (cerfacs) not-netcdf files ? (y/n)  -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">n</span>
+<span class="go">3. Do you want to refresh local (cerfacs) list of files ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">4. Do you want to refresh remote (hendrix) list of files ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">5. Do you want to get the size of the remote (hendrix) files ? (y/n) -  WARNING: THIS IS A LONG PROCESS !</span>
+<span class="go">n</span>
+<span class="go">6. Do you want to start to get the complement now ? (y/n)</span>
+<span class="go">y</span>
+<span class="go">7. Do you want to remove excedentary local (cerfacs) files now ? (y/n)</span>
+<span class="go">n</span>
+<span class="go">ls: cannot access ./ARRIVING/*.nc: No such file or directory</span>
+<span class="go">ls: cannot access ./TO_VALIDATE/*.nc: No such file or directory</span>
+<span class="go">/data/scratch/globc/moine/demo/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/TMP_WORK</span>
+<span class="go">+ HOST=hendrix.meteo.fr</span>
+<span class="go">+ PATH=&#39;~linea/CMIP6/ScenarioMIP/CNRM-CM6-1_ssp585_r1i1p1f2/iox/output&#39;</span>
+<span class="go">+ filter=&#39;*_*.nc&#39;</span>
+<span class="go">+ OUTLIST=/data/scratch/globc/moine/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r1i1p1f2/list_hendrix_CNRM-CM6-1_ssp585_r1i1p1f2_anytime_FULL.out</span>
+<span class="go">+ /usr/bin/ftp hendrix.meteo.fr</span>
+<span class="go">Trying 137.129.242.2...</span>
+<span class="go">Interactive mode off.</span>
+<span class="go">-------------------------------------------------------------------------------</span>
+<span class="go">anytime : There is 0 not-netcdf files to restore at cerfacs.</span>
+<span class="go">anytime : There is 1 additionnal files to get from hendrix (above included if you aswered yes to question 2).</span>
+<span class="go">Start the transfer for anytime ...</span>
+<span class="go">anytime : There is 0 files to remove from cerfacs that are no longer on hendrix.</span>
+<span class="go">-------------------------------------------------------------------------------</span>
+
+<span class="go">Status before starting the transfer:</span>
+<span class="go">   - nb_files on hendrix : 3</span>
+<span class="go">   - nb_files at cerfacs : 2</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This time, do not forget to ask for updating the list of files both at cerfacs and on hendrix because your wish-list changed!</p>
+</div>
+<p>There is one additional file on hendrix to download, corresponding to <code class="docutils literal notranslate"><span class="pre">psl_Amon</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In this simple example there was only 1 netCDF file per data set (tas_Amon, tos_Omon, psl_Amon) but you may have several (long time period simulated of high frequency fields splittend into several files)</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="pool_example.html" class="btn btn-neutral float-right" title="remonte_hendrix tutorial-2 : using pool mode" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="main.html" class="btn btn-neutral float-left" title="How to download data from hendrix?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
