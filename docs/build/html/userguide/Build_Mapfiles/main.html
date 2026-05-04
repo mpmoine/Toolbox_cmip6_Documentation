@@ -1,0 +1,475 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>How to buid the mapfiles? &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="How to Publish on ESGF?" href="../Esg_Publish/main.html" />
+    <link rel="prev" title="How to Upload Data on Jasmin?" href="../Upload_Jasmin/main.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remonte_Hendrix/main.html">Get data from hendrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Build mapfiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running">Running</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-different-steps-executed">The different steps executed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#checking-if-sucessful">Checking if sucessful</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-to-to-in-case-of-failure">What to to in case of failure?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_Publish/main.html">Publish on ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+      <li>How to buid the mapfiles?</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Build_Mapfiles/main.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="how-to-buid-the-mapfiles">
+<span id="ref-chapter-build-mapfiles"></span><h1>How to buid the mapfiles?<a class="headerlink" href="#how-to-buid-the-mapfiles" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="principle">
+<h2>Principle<a class="headerlink" href="#principle" title="Permalink to this headline">¶</a></h2>
+<p>Mapfiles creaction is the first step towards ESGF publication. It consists in building the DRS tree, moving the NetCDF data files there and generating the mapfiles. There is one mapfile per <a class="reference internal" href="../glossary.html#term-dataset"><span class="xref std std-term">dataset</span></a>; each mapfile lists the NetCDF files making the dataset. Mapfile generation is ensured by the <code class="docutils literal notranslate"><span class="pre">esgprep</span></code> suite developped by G. Levavasseur (IPSL) for the ESG Federation. Mapfiles are also stored in the DRS tree.</p>
+<p>2 disk partitions on <code class="docutils literal notranslate"><span class="pre">scylla</span></code> were specially created by CSG[1]_ to host data (NetCDF files) and mapfiles under the DRS tree structure:</p>
+<dl class="footnote brackets">
+<dt class="label" id="id1"><span class="brackets">1</span></dt>
+<dd><p>Thanks to Gerard Dejean!</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>for data:   <code class="docutils literal notranslate"><span class="pre">/data/ESGF-CMIP6/data</span></code></p></li>
+<li><p>for mapfiles: <code class="docutils literal notranslate"><span class="pre">/data/ESGF-CMIP6/mapfiles</span></code></p></li>
+</ul>
+<blockquote>
+<div><p>Theses disk spaces are NFS mounted (read only) at Meteo-France on the ESGF data-node  hosted at CNRM <a href="#id2"><span class="problematic" id="id3">``</span></a>esg1.umr-cnrm.fr``[2]_  and visible from there respectively as:</p>
+</div></blockquote>
+<dl class="footnote brackets">
+<dt class="label" id="id4"><span class="brackets">2</span></dt>
+<dd><p>Thanks to Eric Gerbier and CSG team!</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>/data/cerfacs/CMIP6</p></li>
+<li><p>/mapfiles/cerfacs/CMIP6</p></li>
+</ul>
+<p>Thus the NetCDF data files and mapfiles are stored at Cerfacs, on scylla dedicated disk spaces. Once’s published (cf <a class="reference internal" href="../Esg_Publish/main.html#ref-chapter-esgf-publish"><span class="std std-ref">How to Publish on ESGF?</span></a>), the data files are made available via ESGF Portal, exposed though the <code class="docutils literal notranslate"><span class="pre">esg1.umr-cnrm.fr</span></code> data-node.</p>
+</div>
+<div class="section" id="prerequisits">
+<h2>Prerequisits<a class="headerlink" href="#prerequisits" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p>The (MIP,model) couples for which we want to published must have been declared at the data Citation Service (DKRZ). This has been done at Cerfacs on June 2019 for the CNRM-CERFACS models and the MIPs HighResMIP, DCPP and PAMIP.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">esgprep</span></code> python package must have been installed and configured (with Python 2.7). This has been done on February 2019 on <code class="docutils literal notranslate"><span class="pre">moine&#64;scylla</span></code>. For more details see <code class="docutils literal notranslate"><span class="pre">CommentJaiFaitCaMoi.txt</span></code> under source directory <em>$HOME/CMIP6/ToolBox_cmip6/Build_Mapfiles</em> or the <a class="reference external" href="https://github.com/ESGF/esgf-prepare/tree/master/docs">offical ESGPREP documentation</a></p></li>
+<li><p>The data files to map must be in a repository named <code class="docutils literal notranslate"><span class="pre">TO_MAP</span></code></p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>We recommmend to use the tool ToolBox_cmip6/Data_Moving/dispatch_validate_&lt;MIP&gt;.sh  in order to sort data, put aside the wrong ones and move the ones to map into TO_MAP subdirectory.</p>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>Before building the mapfile for a given dataset, this dataset must be complete (no missing NetCDF files)</p>
+</div>
+</div>
+<div class="section" id="running">
+<h2>Running<a class="headerlink" href="#running" title="Permalink to this headline">¶</a></h2>
+<p>Sources are under <code class="docutils literal notranslate"><span class="pre">$HOME/CMIP6/ToolBox_cmip6/Build_Mapfiles</span></code>. The high level script is <code class="docutils literal notranslate"><span class="pre">job_mapfiles</span></code> which calls <code class="docutils literal notranslate"><span class="pre">prep_cmip6.sh</span></code>, the main script.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>You must be logged on <code class="docutils literal notranslate"><span class="pre">scylla</span></code> and prompted in the <code class="docutils literal notranslate"><span class="pre">Build_Mapfiles</span></code> source directory to build the mapfiles.</p>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh scylla
+<span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Build_Mapfiles
+</pre></div>
+</div>
+<p>A help is available with the <code class="docutils literal notranslate"><span class="pre">-h</span></code> option:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh scylla
+<span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Build_Mapfiles
+<span class="gp">    $</span> ./job_mapfiles  -h
+<span class="go">    ----------------------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">    usage ./job_mapfiles  -s [SIMULATION, mandatory]  -g [GROUP, mandatory]  -e [EXCLUDED_FILE] -n [NB_NODES] -p [NB_PROCS] -t [CPU_TIME] -q [QUERY_MODE] -d [DRY_RUN]</span>
+<span class="go">              -r [RESUME_STEP] -f [FILTER_STEP4]</span>
+<span class="go">    ----------------------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">    * -s [SIMULATION]        : Simulation name, e.g. CNRM-CM6-1_dcppC-ipv-pos_r24i1p1f2</span>
+<span class="go">    * -g [GROUP]             : Group name, e.g. CMIP6/DCPP-C/IPV</span>
+<span class="go">    * -e [EXCLUDED_FILE]     : File containing the list of patterns to exclude from ESGF publication</span>
+<span class="go">                             : Since TO_MAP dataBase shape, routinely excluded variables are stored in TO_CURE, NOT_YET_ON_ESGF,... directories, thus not candidate to publication</span>
+<span class="go">                             : Nevertheless, this option is still usefull to process publication in several rounds (ex. montlhy first, then daily...)</span>
+<span class="go">    * -n [NB_NODES]          : Number of nodes (default value is 1)</span>
+<span class="go">    * -p [NB_PROCS]          : Number of processors (default value is 8)</span>
+<span class="go">    * -t [CPU_TIME]          : CPU time, e.g. 00:30:00 (default value is 59 min)</span>
+<span class="go">    * -q [QUERY_MODE]        : Query mode asking for confirmation (values: &#39;on&#39;/&#39;off&#39;, default is &#39;on&#39;)</span>
+<span class="go">    * -d [DRY_RUN]           : Do not launch mapfile building process; only grenerate the sbatch jobs</span>
+<span class="go">    * -r [RESUME_STEP]       : esgprep step to resume (possibly several consecutive among 1 2 3 4, e.g. 34)</span>
+<span class="go">    * -f [FILTER_STEP4]      : filter patern for which you want to resume step 4=esgmapfile, assuming steps 1 to 3 went well</span>
+<span class="go">                             : *** CAUTION *** if several log.stage1.traite exist, then rename manually with .OLD  extension the one(s) you don&#39;t want to be considered</span>
+<span class="go">    -----------------------------------------------------------------------------------------------------------------------------------------------------------</span>
+</pre></div>
+</div>
+<p>Let’s take an example:  we want to build mapfiles for the 1rst of pdSST-pdSIC PAMIP experiment stored on scylla. The <em>input data directory</em> containing the NetCDF files to map is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/scratch/globc/dcom/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2/TO_MAP
+</pre></div>
+</div>
+<p>The command to pass is:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./job_mapfiles -s CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2  -g CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC -q <span class="s2">&quot;off&quot;</span> -t <span class="m">04</span>:00:00
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">Ready to run a MapFiles job</span>
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">Input data directory     : /data/scratch/globc/dcom/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2/TO_MAP</span>
+<span class="go">Excluded file            :</span>
+<span class="go">Log directory            : /data/scratch/globc/moine/workdir/build_mapfiles/log/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2</span>
+<span class="go">--------------------------</span>
+<span class="go">Job                      : /data/scratch/globc/moine/workdir/build_mapfiles/job//job_mapfiles_CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2</span>
+<span class="go">CPU time                 : 04:00:00</span>
+<span class="go">Nb nodes                 : 1</span>
+<span class="go">Nb procs                 : 8</span>
+<span class="go">Dry run? (1:yes, 0:no)   : 0</span>
+<span class="go">Resume step (if any)     :</span>
+<span class="go">Only resume step 4 (esgmapfile) for pattern :</span>
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">-----------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">Submitted batch job 10287</span>
+</pre></div>
+</div>
+<p>The job is launched in batch mode:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">   $</span> squeue -u <span class="nv">$USER</span>
+<span class="go">JOBID PARTITION    NAME     USER STA    TIME TIME_LIMI NODE PRIORITY NODELIST(REASON) START_TIME</span>
+<span class="go">10306      prod job_map    moine RUN    0:04   4:00:00    1 1249 gsa2 2021-01-05T11:49:44</span>
+</pre></div>
+</div>
+<div class="section" id="the-different-steps-executed">
+<h3>The different steps executed<a class="headerlink" href="#the-different-steps-executed" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">esgdrs</span> <span class="pre">list</span></code>:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">esgdrs</span> <span class="pre">tree</span></code>:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">esgdrs</span> <span class="pre">upgrade</span></code>:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">esgmapfile</span> <span class="pre">make</span></code>:</p></li>
+</ol>
+<div class="admonition-todo admonition" id="id5">
+<p class="admonition-title">Todo</p>
+<p>Doc: a sentence to describe each of the 4 steps</p>
+</div>
+<p>Each one has his own log file (<code class="docutils literal notranslate"><span class="pre">esgdrs-\*.log.stage1</span></code>, <code class="docutils literal notranslate"><span class="pre">esgdrs-*.log.stage2</span></code>, <code class="docutils literal notranslate"><span class="pre">esgdrs-*.log.stage3</span></code>, <code class="docutils literal notranslate"><span class="pre">esgmapfile-*.log.stage4</span></code>) under the log directory. There is as many <code class="docutils literal notranslate"><span class="pre">esgmapfile-*.log.stage4</span></code> as mapfiles (i.e. one per dataset).</p>
+<p>The DRS <code class="docutils literal notranslate"><span class="pre">&lt;version&gt;</span></code> facet is automatically set to the current date the first time the publication is started for a given input repository (in our case one per simulation). this version info is stored in the <code class="docutils literal notranslate"><span class="pre">go_pub</span></code> file that is created in the input directory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Checksums are disabled in prep_cmip6.sh code: <em>esgdrs</em> is called with <code class="docutils literal notranslate"><span class="pre">--no-checksum</span></code> (this is officially not recommended, but if we are confident in our data file system, them it is a good way to save computing time, checksums being CPU-consumming).</p>
+</div>
+</div>
+<div class="section" id="checking-if-sucessful">
+<h3>Checking if sucessful<a class="headerlink" href="#checking-if-sucessful" title="Permalink to this headline">¶</a></h3>
+<p>Once building mapfiles process finished, the 2 <code class="docutils literal notranslate"><span class="pre">ESGF-CMIP6</span></code> spaces, <code class="docutils literal notranslate"><span class="pre">data/</span></code> and <code class="docutils literal notranslate"><span class="pre">mapfile/</span></code> on scylla are feeded:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/ESGF-CMIP6/mapfile/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r1i1p1f2
+<span class="gp">$</span> ls -d */*
+<span class="go">6hrPlev/pr       AERmon/toz    Amon/pr      Amon/rsdscs   Amon/tauu  day/hfss        day/uas           Emon/intuaw      fx/areacellr  LImon/snw          Lmon/mrsos</span>
+<span class="go">6hrPlev/psl      AERmon/ztp    Amon/prc     Amon/rsdt     Amon/tauv  day/huss        day/vas           Emon/intvadse    fx/mrsofc     Lmon/baresoilFrac  Lmon/npp</span>
+<span class="go">6hrPlev/tas      Amon/clivi    Amon/prsn    Amon/rsus     Amon/ts    day/mrso        Eday/rivo         Emon/intvaw      fx/orog       Lmon/c3PftFrac     Lmon/prveg</span>
+<span class="go">6hrPlev/uas      Amon/clt      Amon/prw     Amon/rsuscs   Amon/ua    day/pr          Eday/ta850        Emon/mrtws       fx/rootd      Lmon/c4PftFrac     Lmon/ra</span>
+<span class="go">6hrPlev/vas      Amon/clwvi    Amon/ps      Amon/rsut     Amon/uas   day/psl         Eday/ts           Emon/nwdFracLut  fx/sftgif     Lmon/cropFrac      Lmon/rh</span>
+<span class="go">6hrPlev/zg1000   Amon/evspsbl  Amon/psl     Amon/rsutcs   Amon/va    day/rlut        Efx/sftgrf        Emon/orog        fx/sftlf      Lmon/gpp           Lmon/treeFrac</span>
+<span class="go">AERday/zg500     Amon/hfls     Amon/rlds    Amon/sbl      Amon/vas   day/rsds        Emon/cropFracC3   Emon/rls         fx/zfull      Lmon/grassFrac     Lmon/tsl</span>
+<span class="go">AERmon/ptp       Amon/hfss     Amon/rldscs  Amon/sfcWind  Amon/wap   day/sfcWindmax  Emon/cropFracC4   Emon/rss         LImon/lwsnl   Lmon/lai           SIday/siconca</span>
+<span class="go">AERmon/rlutaf    Amon/hur      Amon/rlus    Amon/ta       Amon/zg    day/snc         Emon/evspsblpot   Emon/sfcWindmax  LImon/sftgif  Lmon/mrfso         SImon/siconca</span>
+<span class="go">AERmon/rlutcsaf  Amon/hurs     Amon/rlut    Amon/tas      CFday/ps   day/tas         Emon/grassFracC3  Emon/vegFrac     LImon/sftgrf  Lmon/mrro</span>
+<span class="go">AERmon/rsutaf    Amon/hus      Amon/rlutcs  Amon/tasmax   day/clt    day/tasmax      Emon/grassFracC4  Emon/wtd         LImon/snc     Lmon/mrros</span>
+<span class="go">AERmon/rsutcsaf  Amon/huss     Amon/rsds    Amon/tasmin   day/hfls   day/tasmin      Emon/intuadse     fx/areacella     LImon/snd     Lmon/mrso</span>
+</pre></div>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span><span class="nb">cd</span>  /data/ESGF-CMIP6/data/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r1i1p1f2
+<span class="gp">$</span> ls -d */*
+<span class="go">6hrPlev/pr       AERmon/toz    Amon/pr      Amon/rsdscs   Amon/tauu  day/hfss        day/uas           Emon/intuaw      fx/areacellr  LImon/snw          Lmon/mrsos</span>
+<span class="go">6hrPlev/psl      AERmon/ztp    Amon/prc     Amon/rsdt     Amon/tauv  day/huss        day/vas           Emon/intvadse    fx/mrsofc     Lmon/baresoilFrac  Lmon/npp</span>
+<span class="go">6hrPlev/tas      Amon/clivi    Amon/prsn    Amon/rsus     Amon/ts    day/mrso        Eday/rivo         Emon/intvaw      fx/orog       Lmon/c3PftFrac     Lmon/prveg</span>
+<span class="go">6hrPlev/uas      Amon/clt      Amon/prw     Amon/rsuscs   Amon/ua    day/pr          Eday/ta850        Emon/mrtws       fx/rootd      Lmon/c4PftFrac     Lmon/ra</span>
+<span class="go">6hrPlev/vas      Amon/clwvi    Amon/ps      Amon/rsut     Amon/uas   day/psl         Eday/ts           Emon/nwdFracLut  fx/sftgif     Lmon/cropFrac      Lmon/rh</span>
+<span class="go">6hrPlev/zg1000   Amon/evspsbl  Amon/psl     Amon/rsutcs   Amon/va    day/rlut        Efx/sftgrf        Emon/orog        fx/sftlf      Lmon/gpp           Lmon/treeFrac</span>
+<span class="go">AERday/zg500     Amon/hfls     Amon/rlds    Amon/sbl      Amon/vas   day/rsds        Emon/cropFracC3   Emon/rls         fx/zfull      Lmon/grassFrac     Lmon/tsl</span>
+<span class="go">AERmon/ptp       Amon/hfss     Amon/rldscs  Amon/sfcWind  Amon/wap   day/sfcWindmax  Emon/cropFracC4   Emon/rss         LImon/lwsnl   Lmon/lai           SIday/siconca</span>
+<span class="go">AERmon/rlutaf    Amon/hur      Amon/rlus    Amon/ta       Amon/zg    day/snc         Emon/evspsblpot   Emon/sfcWindmax  LImon/sftgif  Lmon/mrfso         SImon/siconca</span>
+<span class="go">AERmon/rlutcsaf  Amon/hurs     Amon/rlut    Amon/tas      CFday/ps   day/tas         Emon/grassFracC3  Emon/vegFrac     LImon/sftgrf  Lmon/mrro</span>
+<span class="go">AERmon/rsutaf    Amon/hus      Amon/rlutcs  Amon/tasmax   day/clt    day/tasmax      Emon/grassFracC4  Emon/wtd         LImon/snc     Lmon/mrros</span>
+<span class="go">AERmon/rsutcsaf  Amon/huss     Amon/rsds    Amon/tasmin   day/hfls   day/tasmin      Emon/intuadse     fx/areacella     LImon/snd     Lmon/mrso</span>
+</pre></div>
+</div>
+<p>To make sure that everything went well, you can perform the 4 following checks.</p>
+<ul class="simple">
+<li><p>Each of the <code class="docutils literal notranslate"><span class="pre">.log.stage1[2,3]</span></code> ends with the 2 lines:</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/scratch/globc/moine/workdir/build_mapfiles/log/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2
+<span class="gp">$</span> tail -n <span class="m">2</span> *log.stage.1
+<span class="go">    Number of file(s) scanned: 129</span>
+<span class="go">    Number of error(s): 0</span>
+<span class="gp">    $</span> tail -n <span class="m">2</span> *log.stage.2
+<span class="go">    Number of file(s) scanned: 129</span>
+<span class="go">    Number of error(s): 0</span>
+<span class="gp">    $</span> tail -n <span class="m">2</span> *log.stage.3
+<span class="go">    Number of file(s) scanned: 129</span>
+<span class="go">    Number of error(s): 0</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">retour</span> <span class="pre">1</span></code> must not appear in <code class="docutils literal notranslate"><span class="pre">.out</span></code> file:</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/scratch/globc/moine/workdir/build_mapfiles/log/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2
+<span class="gp">$</span> grep <span class="s2">&quot;code retour 1&quot;</span> job_mapfiles_CNRM-CM6-1_pdSST-pdSIC_r1i1p1f2.out
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>When counting mapfiles and DRS datasets, numbers must be equal:</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/ESGF-CMIP6/mapfile/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r1i1p1f2
+<span class="gp">$</span> find . -name <span class="s2">&quot;*.map&quot;</span> <span class="p">|</span>wc -l
+<span class="go">129</span>
+</pre></div>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/ESGF-CMIP6/data/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r1i1p1f2
+<span class="gp">$</span> --&gt; ls -1d */* <span class="p">|</span>wc -l
+<span class="go">129</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the example taken, the number of file(s) scanned is equal to the number of mapfiles/datasets because we only have one file per dataset but we could have several, thus a higher number of files scanned than mapfiles/datasets</p>
+</div>
+</div>
+<div class="section" id="what-to-to-in-case-of-failure">
+<h3>What to to in case of failure?<a class="headerlink" href="#what-to-to-in-case-of-failure" title="Permalink to this headline">¶</a></h3>
+<p>You may encounter some errors at some step of the proces, for example:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span><span class="nb">cd</span> /data/scratch/globc/moine/workdir/build_mapfiles/log/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r39i1p1f2
+<span class="gp">$</span> grep <span class="s2">&quot;code retour 1&quot;</span> job_mapfiles_*.out
+<span class="go">drs upgrade code retour 1</span>
+<span class="go">mapfile code retour 1</span>
+</pre></div>
+</div>
+<p>which means that it failed since steps 3:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="go">==&gt; esgdrs-20210106-145501.log.stage3 &lt;==</span>
+<span class="go">:: COMMAND :: /data/home/globc/moine/.local/bin/esgdrs upgrade -i /data/home/globc/moine/esg/config --project cmip6 -l /data/scratch/globc/moine/workdir/build_mapfiles/log/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r39i1p1f2 --no-color --no-checksum --version 20210106 /data/scratch/globc/dcom/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/CNRM-CM6-1_pdSST-pdSIC_r39i1p1f2/TO_MAP --root /data/ESGF-CMIP6/data</span>
+<span class="go">:: WARNING :: Checksumming disabled, DRS breach could occur -- Incoming files are all supposed to be different from latest version if exists --It is highly recommend to activate checksumming processes.</span>
+<span class="go">:: WARNING :: Skip incoming files scan (use &quot;--rescan&quot; to force it) -- Using cached DRS tree from /tmp/DRSTree_moine.pkl</span>
+<span class="go">Number of file(s) scanned: 0</span>
+<span class="go">Number of error(s): 0</span>
+</pre></div>
+</div>
+<p>And no mapfile was generated:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/ESGF-CMIP6/mapfile/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r39i1p1f2
+<span class="gp">$</span> find . -name <span class="s2">&quot;*.map&quot;</span> <span class="p">|</span>wc -l
+<span class="go">0</span>
+</pre></div>
+</div>
+<p>The proper way to do is to resume only steps 3 and 4 using the <code class="docutils literal notranslate"><span class="pre">-r</span></code> and <code class="docutils literal notranslate"><span class="pre">-f</span></code> option:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./job_mapfiles -s CNRM-CM6-1_pdSST-pdSIC_r39i1p1f2  -g CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC -q <span class="s2">&quot;off&quot;</span> -t <span class="m">04</span>:00:00 -r <span class="m">34</span> -f <span class="s2">&quot;/&quot;</span>
+</pre></div>
+</div>
+<div class="admonition-todo admonition" id="id6">
+<p class="admonition-title">Todo</p>
+<p>Test: l’option <code class="docutils literal notranslate"><span class="pre">-r34</span> <span class="pre">-f</span> <span class="pre">&quot;/&quot;</span></code> n’a pas marché (“pas de fichier log trouve”) et j’ai relancé le process from scratch. Si on ne met pas l’option  <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">&quot;/&quot;</span></code> alors “pas de fichier stage1 trouve”</p>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../Esg_Publish/main.html" class="btn btn-neutral float-right" title="How to Publish on ESGF?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../Upload_Jasmin/main.html" class="btn btn-neutral float-left" title="How to Upload Data on Jasmin?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

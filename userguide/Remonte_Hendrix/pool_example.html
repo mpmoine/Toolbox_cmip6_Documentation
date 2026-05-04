@@ -1,0 +1,330 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>remonte_hendrix tutorial-2 : using pool mode &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="How to Control Data Quality?" href="../Quality_Control/main.html" />
+    <link rel="prev" title="remonte_hendrix tutorial-1 : using manual mode" href="man_example.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="main.html">Get data from hendrix</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="main.html#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#manual-mode">Manual mode</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="main.html#pool-mode">Pool mode</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="main.html#pool-mode-short-tutorial">Pool mode: short tutorial</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Pool mode example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Build_Mapfiles/main.html">Build mapfiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_Publish/main.html">Publish on ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+          <li><a href="main.html">How to download data from hendrix?</a> &raquo;</li>
+        
+      <li>remonte_hendrix  tutorial-2 : using pool mode</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Remonte_Hendrix/pool_example.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="remonte-hendrix-tutorial-2-using-pool-mode">
+<h1>remonte_hendrix  tutorial-2 : using pool mode<a class="headerlink" href="#remonte-hendrix-tutorial-2-using-pool-mode" title="Permalink to this headline">¶</a></h1>
+<p><em>Now let’s say you want to get data in serie from 9 over members (r[2-10])</em></p>
+<div class="section" id="create-the-pool">
+<h2>1. Create the pool<a class="headerlink" href="#create-the-pool" title="Permalink to this headline">¶</a></h2>
+<p>Adapt the <code class="docutils literal notranslate"><span class="pre">create_pool_toremh.sh</span></code> header:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> <span class="nv">$HOME</span>/CMIP6/ToolBox_cmip6/Remonte_Hendrix
+<span class="gp">$</span> vi create_pool_toremh.sh
+</pre></div>
+</div>
+<div class="highlight-vim notranslate"><div class="highlight"><pre><span></span>#<span class="p">!</span><span class="sr">/bin/</span>bash
+# MP. Moine <span class="p">-</span> Janvier <span class="m">2020</span>
+
+here<span class="p">=</span>$<span class="p">(</span><span class="k">cd</span> $<span class="p">(</span>dirname $<span class="m">0</span><span class="p">)</span>; <span class="k">pwd</span><span class="p">)</span>
+SRCDIR<span class="p">=</span>${here}
+CMDIR_ROOT<span class="p">=</span><span class="s2">&quot;/data/scratch/globc/&quot;</span>${USER}<span class="s2">&quot;/workdir/remonte_hendrix/cmd_pool&quot;</span>
+
+POOL<span class="p">=</span><span class="s2">&quot;pool_toremh.in&quot;</span>
+rm <span class="p">-</span><span class="k">f</span> ${POOL}
+
+########## USER SECTION #########
+MODEL<span class="p">=</span><span class="s2">&quot;CNRM-CM6-1&quot;</span>
+EXPE_FAMILY<span class="p">=</span><span class="s2">&quot;ScenarioMIP&quot;</span>
+EXPE<span class="p">=</span><span class="s2">&quot;ssp585&quot;</span>
+ACCOUNT<span class="p">=</span><span class="s2">&quot;linea&quot;</span>
+
+FIRST_MEMB<span class="p">=</span><span class="m">2</span>
+#LAST_MEMB<span class="p">=</span><span class="m">30</span>
+LAST_MEMB<span class="p">=</span><span class="m">10</span>
+
+GROUP<span class="p">=</span><span class="s2">&quot;CMIP6/&quot;</span>${EXPE_FAMILY}
+OUTDIR<span class="p">=</span><span class="s2">&quot;/data/scratch/globc/$USER/demo/${GROUP}&quot;</span>
+MEMBERS<span class="p">=</span>`seq ${FIRST_MEMB} ${LAST_MEMB}`
+
+<span class="k">for</span> LIST_OF_VARS <span class="k">in</span> aurelien
+<span class="k">do</span>
+#################################
+<span class="k">for</span> M <span class="k">in</span> ${MEMBERS}
+<span class="k">do</span>
+[...]
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>“append in the pool”: Comment the <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-f</span> <span class="pre">${POOL}</span></code> line if you want to append tasks to a pre existing pool. If you want to create a new pool from scratch, then uncomment.</p>
+</div>
+<p>Now generates the pool file per se:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./create_pool_toremh.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pool_torem.in</span></code> file has been created in the Remonte_Hendrix source directory where you are. It contains a list of elementary commands (cmd_pool).</p>
+<p>several commands files are created under <code class="docutils literal notranslate"><span class="pre">/data/scratch/globc/$USER/workdir/remonte_hendrix/cmd_pool/CNRM-CM6-1_ssp585_r[2-10]i1p1f2</span></code></p>
+<p>for each of the 9 simulation members listed in <code class="docutils literal notranslate"><span class="pre">pool_torem.in</span></code>. Each <code class="docutils literal notranslate"><span class="pre">cmd_pool</span></code> command file  contains a single <code class="docutils literal notranslate"><span class="pre">remonte_hendrix</span></code> command, ready to download the current member.</p>
+</div>
+<div class="section" id="activate-the-pool-consumer">
+<h2>2. Activate the pool consumer<a class="headerlink" href="#activate-the-pool-consumer" title="Permalink to this headline">¶</a></h2>
+<p>The automate that will consume the pool and drive the download processes is <code class="docutils literal notranslate"><span class="pre">pool_remonte_hendrix</span></code>. To start it simply type:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> nohup ./pool_remonte_hendrix &gt;/dev/null <span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>Up to 6 transfers (pool tasks) can run in parallel. You can change this default threshold buy changing <code class="docutils literal notranslate"><span class="pre">nb_runs_max=6</span></code> in the script <code class="docutils literal notranslate"><span class="pre">pool_remonte_hendrix</span></code>.</p>
+</div>
+<div class="section" id="have-a-look-to-the-log-status-and-work-files">
+<h2>3. Have a look to the log, status and work files<a class="headerlink" href="#have-a-look-to-the-log-status-and-work-files" title="Permalink to this headline">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">pool_remonte_hendrix.log</span></code> file is generated in the source directory. It is the log file of the pool consumer.</p>
+<p>Under:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/scratch/globc/$USER/workdir/remonte_hendrix/log/CNRM-CM6-1_ssp585_r[2-10]i1p1f2
+</pre></div>
+</div>
+<p>you can find, depending on the time you look at, one of the 3 following status files:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.RUN</span></code> indicates that download process is ongoing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.CORR</span></code> indicates that corrupted files were detected</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.DONE</span></code> indicates that download process is finished</p></li>
+</ul>
+</div></blockquote>
+<p>And under:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/scratch/globc/$USER/workdir/remonte_hendrix/work/CNRM-CM6-1_ssp585_r[2-10]i1p1f2
+</pre></div>
+</div>
+<p>there are the work files listing the files matching the request (wish-list) present on hendrix, at cerfacs and the ones to be downloaded, by difference.</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>This log status may be a false information. If you detect that the associated remonte_hendrix process is no longer running, then just destroy this <code class="docutils literal notranslate"><span class="pre">.RUN</span></code> status file. The pool automate will restart it automatically.</p>
+</div>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p>Code: find a solution for this .RUN problem</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../Quality_Control/main.html" class="btn btn-neutral float-right" title="How to Control Data Quality?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="man_example.html" class="btn btn-neutral float-left" title="remonte_hendrix tutorial-1 : using manual mode" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

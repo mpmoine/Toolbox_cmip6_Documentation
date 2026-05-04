@@ -1,0 +1,781 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>How to Publish on ESGF? &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Spécial Publication de données CNRM" href="special_cnrm_pub.html" />
+    <link rel="prev" title="How to buid the mapfiles?" href="../Build_Mapfiles/main.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remonte_Hendrix/main.html">Get data from hendrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Build_Mapfiles/main.html">Build mapfiles</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Publish on ESGF</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#connect-on-the-esgf-cnrm-datanode">Connect on the ESGF-CNRM datanode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#publish-using-the-automatic-pooling-method">Publish using the automatic/pooling method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#publish-using-the-manual-method">Publish using the manual method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-works-backstage">How it works backstage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-publication-automaton-do">What the publication automaton do?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-is-actually-done-when-publishing">What is actually done when publishing?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#log-status-and-job-files">log, status and job files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#faqs">FAQs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-control-what-is-running">How to control what is running?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-know-if-publication-succeded">How to know if publication succeded?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-verify-that-data-are-visible-on-esgf">How to verify that data are visible on ESGF?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-cure-failed-publications">How to cure failed publications?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#special-publication-of-cnrm-simulations">Special : Publication of CNRM simulations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="special_cnrm_pub.html">Special CNRM publication</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+      <li>How to Publish on ESGF?</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Esg_Publish/main.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="how-to-publish-on-esgf">
+<span id="ref-chapter-esgf-publish"></span><h1>How to Publish on ESGF?<a class="headerlink" href="#how-to-publish-on-esgf" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="principle">
+<h2>Principle<a class="headerlink" href="#principle" title="Permalink to this headline">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Esg_publish</span></code> is a set of shell scripts used at Cerfacs to publish CMIP6 data on ESGF network.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Publication is a push-forward action. To turn back its required to use post Errata on the the ES-DOC Errata Service and to unpublish, possibly republish (cf. <a class="reference internal" href="../Esg_UnPublish/main.html#ref-chapter-esgf-unpublish"><span class="std std-ref">How to unpublish data from ESGF?</span></a>)</p>
+</div>
+</div>
+<div class="section" id="prerequisits">
+<h2>Prerequisits<a class="headerlink" href="#prerequisits" title="Permalink to this headline">¶</a></h2>
+<p>Publishing on ESGF supposes you have sucessfully prepared the data and generated the mapfiles (cf. <a class="reference internal" href="../Build_Mapfiles/main.html#ref-chapter-build-mapfiles"><span class="std std-ref">How to buid the mapfiles?</span></a>):</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>data are stored in the DRS tree structure on <code class="docutils literal notranslate"><span class="pre">scylla</span></code> under <code class="docutils literal notranslate"><span class="pre">/data/ESGF-CMIP6/data</span></code> disk space</p></li>
+<li><p>mapfiles are stored on <code class="docutils literal notranslate"><span class="pre">scylla</span></code> under <code class="docutils literal notranslate"><span class="pre">/data/ESGF-CMIP6/mapfile</span></code> disk space</p></li>
+</ul>
+</div></blockquote>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>Be careful that the mapfiles were well generated and that the dataset is complete (all the netCDF files are in the DRS and uncorrupted) before starting the publication.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A dataset is the ensemble of netCDF files composing a variable (e.g. <code class="docutils literal notranslate"><span class="pre">tas</span></code>) in a given table (e.g. <code class="docutils literal notranslate"><span class="pre">Amon</span></code>)</p>
+</div>
+<p>Once this epiode over, you are ready to start the ESGF publication per se.</p>
+</div>
+<div class="section" id="connect-on-the-esgf-cnrm-datanode">
+<h2>Connect on the ESGF-CNRM datanode<a class="headerlink" href="#connect-on-the-esgf-cnrm-datanode" title="Permalink to this headline">¶</a></h2>
+<p>The publication process takes place on the Meteo-France/CNRM-ESGF production node (esg1) using a shared login (esgpub). Access restricted to Eric Gerbier, Laurent Franchistéguy and Marie-Pierre Moine.</p>
+<p>Connect to <code class="docutils literal notranslate"><span class="pre">esg1</span></code> node:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh dogon
+<span class="gp">$</span> ssh esgpub@esg1.umr-cnrm.fr
+</pre></div>
+</div>
+<p>And switch the the publication source directory:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/cerfacs_mpm/sources/Esg_Publish
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Esg_Publish</span></code> is the sources directory from ToolBox_cmip6 that have been copied on esg1.</p>
+<p>A NFS disk mount enable the scylla disk space to be visible from esg1 as <code class="docutils literal notranslate"><span class="pre">/data/cerfacs</span></code> and <code class="docutils literal notranslate"><span class="pre">/mapfile/cerfacs</span></code></p>
+</div>
+<div class="section" id="publish-using-the-automatic-pooling-method">
+<h2>Publish using the automatic/pooling method<a class="headerlink" href="#publish-using-the-automatic-pooling-method" title="Permalink to this headline">¶</a></h2>
+<p>First you have to generate a pool of publication jobs using the <code class="docutils literal notranslate"><span class="pre">create_pool_topub.sh</span></code> script</p>
+<p>Edit the header section to specify with experiment/members to be published):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#!/bin/bash
+# MP. Moine - Juillet 2019
+
+MAP_ROOT=&#39;/mapfile/cerfacs/CMIP6&#39;
+
+MIP=&quot;DCPP&quot;
+INSTITUTE=&quot;CNRM-CERFACS&quot;
+MODEL=&quot;CNRM-CM6-1&quot;
+EXPE=&quot;dcppC-amv-pos&quot;
+FIRST_MEMB=1
+LAST_MEMB=25
+MEMBERS=`seq ${FIRST_MEMB} ${LAST_MEMB}`
+TABLES=`cat ./liste_tables_${MIP}.txt`
+POOL=&quot;pool_topub.in&quot;
+
+rm -f ${POOL}
+[...]
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">liste_tables_${MIP}.txt</span></code> file list the CMIP6 Tables to be published. Change its content if you want to publish less or more tables.</p>
+</div>
+<p>Create the pool:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./create_pool_topub.sh
+</pre></div>
+</div>
+<p>A list of mapfile input directories is created: <code class="docutils literal notranslate"><span class="pre">pool_topub.in</span></code></p>
+<p>The input directory granularity digs down to the Table level, e.g. of pool.in content:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-amv-pos/r1i1p1f2/Amon
+/mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-amv-pos/r2i1p1f2/Lmon
+/mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-amv-pos/r3i1p1f2/day
+</pre></div>
+</div>
+<p>All subdirectories will be considered, i.e. each data set in each Table will be published. Task parallelism is exploited, launching one job per dataset (i.e. variable in the Table), up to <code class="docutils literal notranslate"><span class="pre">nb_runs_max=5</span></code> jobs simultaneousely (including jobs run by CNRM). The list is automatically consumed until depletion.</p>
+<p>Now you are ready to launch the publication automaton:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> nohup ./pool_publication &gt;/dev/null <span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">&amp;</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="publish-using-the-manual-method">
+<h2>Publish using the manual method<a class="headerlink" href="#publish-using-the-manual-method" title="Permalink to this headline">¶</a></h2>
+<p>Alternatively you can drive manually the publication process. To do so, forget about pool stuff and launch direclty the <code class="docutils literal notranslate"><span class="pre">job_publication.sh</span></code> script. For e.g.:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./job_publication -i /mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-amv-pos/r1i1p1f2/Amon -m on -d off
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-m</span></code> option means that a publication process will be launch for each variable of the Amon Table, in the above example:</p>
+<div class="highlight-vim notranslate"><div class="highlight"><pre><span></span><span class="sr">/mapfile/</span>cerfacs<span class="sr">/CMIP6/</span>DCPP<span class="sr">/CNRM-CERFACS/</span>CNRM<span class="p">-</span>CM6<span class="m">-1</span><span class="sr">/dcppC-amv-pos/</span>r1i1p1f2/Amon:
+clivi  clwvi    hfls  hur   hus   <span class="k">pr</span>   prsn  <span class="k">ps</span>   rlds    rlus  rlutcs  rsdscs  rsus    rsut    <span class="k">sbl</span>      <span class="k">ta</span>   tasmax  tauu  <span class="k">ts</span>  uas  vas  zg
+clt    evspsbl  hfss  hurs  huss  prc  prw   psl  rldscs  rlut  rsds    rsdt    rsuscs  rsutcs  sfcWind  tas  tasmin  tauv  ua  va   wap
+</pre></div>
+</div>
+<p>Allowed command line options are described when invoking the help:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ./job_publication -h
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">usage ./job_publication  -i [INPUT_DIR] -m [MULTIPLE_JOBS] -d [DRY_RUN] -t [TEST_MODE]</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+<span class="go">* -i [INPUT_DIR]         : Input directory containing the mapfiles, e.g. /data/ESGF-CMIP6/mapfile/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-amv-pos/r1i1p1f2/Amon</span>
+<span class="go">* -m [MULTIPLE_JOBS]     : Run a separate publication job for each directory bellow INPUT_DIR fold (on/off)</span>
+<span class="go">                         : In the above example, a separate job for each variable in table Amon.</span>
+<span class="go">                         : Otherwise all a single publication job will handle all of the sub-directories sequencially</span>
+<span class="go">* -d [DRY_RUN]           : Do not perform any publication, only dry-run (on/off)</span>
+<span class="go">* -t [TEST_MODE]         : Publication test mode (on/off)</span>
+<span class="go">---------------------------------------------------------------------------------------------------------------------------------------------</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="how-it-works-backstage">
+<h2>How it works backstage<a class="headerlink" href="#how-it-works-backstage" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="what-the-publication-automaton-do">
+<h3>What the publication automaton do?<a class="headerlink" href="#what-the-publication-automaton-do" title="Permalink to this headline">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> is the automaton that consumes the input list of mapfiles and launches the publication process:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>it checks the number of publication processes already in progress on <code class="docutils literal notranslate"><span class="pre">esg1</span></code> (including the ones run by CNRM)</p></li>
+<li><p>if there are less than the maximum number of processes allowed (<code class="docutils literal notranslate"><span class="pre">nb_runs_max=5</span></code>), it will consume the mapfiles from the pool of up to <code class="docutils literal notranslate"><span class="pre">nb_runs_max</span></code> jobs simultaneously. As soon as there are nb_runs_max jobs in the pipe it stops the exploration of the pool</p></li>
+<li><p>it launches the publication script <code class="docutils literal notranslate"><span class="pre">job_publication.sh</span></code> for the current Table</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">job_publication.sh</span></code> launches in its turn the publication for each sub directory of this Table (i.e. each variable). Again, up to nb_runs_max simultaneous publication processes (actually with a 5 seconds delay to avoid simultaneous authentification requests to the IPSL IndexNode). This means that a table is rarely published in full at the first passage</p></li>
+<li><dl class="simple">
+<dt>for each dataset, <code class="docutils literal notranslate"><span class="pre">job_publication.sh</span></code> checks its publication status:</dt><dd><ul>
+<li><p>if already done (presence of a <code class="docutils literal notranslate"><span class="pre">log.DONE</span></code> flag file), do not try to do it again</p></li>
+<li><p>if in progress (presence of a <code class="docutils literal notranslate"><span class="pre">log.ONGOING</span></code> flag file), let it continue, without restarting it</p></li>
+<li><p>if never done, start it</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><p>once nb_runs_max processes are running, <code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> waits 5 min  then restarts its  attempt of pool consumption</p></li>
+<li><p>when a table is fully published (i.e. all its datasets are published), <code class="docutils literal notranslate"><span class="pre">job_publication.sh</span></code> eliminates it from the <code class="docutils literal notranslate"><span class="pre">pool_topub.in</span></code> list</p></li>
+<li><p>in order not to distort the current pool, the deletion is done on a temporary file <code class="docutils literal notranslate"><span class="pre">pool_topub.next</span></code> that will be taken as <code class="docutils literal notranslate"><span class="pre">pool_topub.in</span></code> at the next reboot of <code class="docutils literal notranslate"><span class="pre">pool_publication</span></code></p></li>
+</ul>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> runs in background as a permanent task (infinite while).</p>
+</div>
+<div class="section" id="what-is-actually-done-when-publishing">
+<h3>What is actually done when publishing?<a class="headerlink" href="#what-is-actually-done-when-publishing" title="Permalink to this headline">¶</a></h3>
+<p>For each dataset submitted, the publication proceed in 3 steps:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Publish to the <strong>local Postgres database</strong></p></li>
+<li><p>Publish to the <strong>local Thredds server</strong></p></li>
+<li><p>Publish to the <strong>Solr index node</strong> (credential required)</p></li>
+</ol>
+</div></blockquote>
+<div class="admonition-todo admonition" id="id1">
+<p class="admonition-title">Todo</p>
+<p>Doc: give more details on publication steps</p>
+</div>
+<p>The core publication script is <code class="docutils literal notranslate"><span class="pre">./bin/publication.sh</span></code> <em>(written by E. Gerbier - CNRM, slightly adapted)</em>.</p>
+<p>It calls the <cite>esgpublish`</cite> python tool were installed on CNRM datanode by E. Gerbier. Sources and documentation is available at <a class="reference external" href="https://github.com/ESGF/esg-publisher">https://github.com/ESGF/esg-publisher</a>.</p>
+</div>
+<div class="section" id="log-status-and-job-files">
+<h3>log, status and job files<a class="headerlink" href="#log-status-and-job-files" title="Permalink to this headline">¶</a></h3>
+<p>When running in pool mode, the following log files are generated:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/esgpub/cerfacs_mpm/sources/Esg_Publish:
+-rw-rw-r--. 1 esgpub esgpub   42354 19 nov.  11:12 pool_topub.prev
+-rw-rw-r--. 1 esgpub esgpub   20007 20 nov.  07:07 pool_topub.in
+-rw-rw-r--. 1 esgpub esgpub   16170 20 nov.  14:37 pool_topub.next.bak
+-rw-rw-r--. 1 esgpub esgpub   16081 20 nov.  14:45 pool_topub.next
+-rw-rw-r--. 1 esgpub esgpub 2105165 20 nov.  14:46 pool_publication.log
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pool_topub.*</span></code> are files for pool handling.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pool_publication.log</span></code> is the log file of the <code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> script. It enables to follow the overall publication progress.</p>
+<p>Whatever the running mode you chose, log and status files are created in a <code class="docutils literal notranslate"><span class="pre">`workdir`</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/esgpub/cerfacs_mpm/workdir/esg_publish/log/CMIP6/DCPP/CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2:
+-rw-rw-r--. 1 esgpub esgpub  792 20 nov.  07:35 esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.log.1
+-rw-rw-r--. 1 esgpub esgpub 2869 20 nov.  07:36 esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.log.2
+-rw-rw-r--. 1 esgpub esgpub  181 20 nov.  07:36 esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.log.3
+-rw-rw-r--. 1 esgpub esgpub 2425 20 nov.  07:36 job_publication_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.out
+-rw-rw-r--. 1 esgpub esgpub    0 20 nov.  07:36 esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.log.DONE
+-rw-rw-r--. 1 esgpub esgpub 2160 20 nov.  07:36 job_publication_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_Amon_tas.err
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">esgpublish_*.log.&lt;1-3&gt;</span></code> are the logs corresponding to the 3 esgpublish steps listed above.</p>
+<p><code class="docutils literal notranslate"><span class="pre">esgpublish_*.log.DONE</span></code> is an empty status files indicating that the publication of the current dataset is finished. When ongoing, the status file is <code class="docutils literal notranslate"><span class="pre">esgpublish_*.log.ONGOING</span></code></p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p><code class="docutils literal notranslate"><span class="pre">esgpublish_*.log.DONE</span></code> does not guarantee that the publication is successful but only that the 3 steps were run</p>
+</div>
+<div class="admonition-todo admonition" id="id2">
+<p class="admonition-title">Todo</p>
+<p>Code: improve this by checking the <code class="docutils literal notranslate"><span class="pre">SUCCESSFUL</span></code> keyword in log.3</p>
+</div>
+<p>Directive files containing the publication job are created for each dataset bieng published on <code class="docutils literal notranslate"><span class="pre">/home/esgpub/cerfacs_mpm/workdir/esg_publish/job</span></code></p>
+</div>
+</div>
+<div class="section" id="faqs">
+<h2>FAQs<a class="headerlink" href="#faqs" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="how-to-control-what-is-running">
+<h3>How to control what is running?<a class="headerlink" href="#how-to-control-what-is-running" title="Permalink to this headline">¶</a></h3>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ps -edf <span class="p">|</span>grep publication
+<span class="go">esgpub    2096   930  0 08:55 pts/1    00:00:00 sh publication.sh /mapfile/cnrm/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r8i1p1f2/Amon</span>
+<span class="go">esgpub    3636  3180  0 08:57 pts/3    00:00:00 sh publication.sh /mapfile/cnrm/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r8i1p1f2/AERmon</span>
+<span class="go">esgpub   41088     1  0 nov.19 ?       00:00:00 /bin/bash ./pool_publication</span>
+<span class="go">esgpub   61990 41088  0 13:10 ?        00:00:00 /bin/bash ./job_publication -i /mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/LImon -m on</span>
+<span class="go">esgpub   62986 61990  0 13:11 ?        00:00:00 sh /home/esgpub/cerfacs_mpm/workdir/esg_publish/job/job_publication_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snc</span>
+<span class="go">esgpub   62988 62986  0 13:11 ?        00:00:00 /bin/bash /home/esgpub/cerfacs_mpm/sources/Esg_Publish/bin/publication.sh -m CMIP6 -i /mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/LImon/snc -l /home/esgpub/cerfacs_mpm/workdir/esg_publish/log/CMIP6/DCPP/CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2/esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snc.log -t off -d off</span>
+<span class="go">esgpub   63161 61990  0 13:11 ?        00:00:00 sh /home/esgpub/cerfacs_mpm/workdir/esg_publish/job/job_publication_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snd</span>
+<span class="go">esgpub   63168 63161  0 13:11 ?        00:00:00 /bin/bash /home/esgpub/cerfacs_mpm/sources/Esg_Publish/bin/publication.sh -m CMIP6 -i /mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/LImon/snd -l /home/esgpub/cerfacs_mpm/workdir/esg_publish/log/CMIP6/DCPP/CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2/esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snd.log -t off -d off</span>
+<span class="go">esgpub   63351 61990  0 13:12 ?        00:00:00 sh /home/esgpub/cerfacs_mpm/workdir/esg_publish/job/job_publication_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snw</span>
+<span class="go">esgpub   63353 63351  0 13:12 ?        00:00:00 /bin/bash /home/esgpub/cerfacs_mpm/sources/Esg_Publish/bin/publication.sh -m CMIP6 -i /mapfile/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/LImon/snw -l /home/esgpub/cerfacs_mpm/workdir/esg_publish/log/CMIP6/DCPP/CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2/esgpublish_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_LImon_snw.log -t off -d off</span>
+</pre></div>
+</div>
+<p>In this example, we see that there is 2 publication jobs run by the CNRM and 3 jobs run by CERFACS. We are on November 20th and the pool runs since yesterday. If you want to suspend the publication in pool mode, just kill the <code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> process.</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>It is highly recommended not to interrupt the elementary publication processes. Leave them roll to the end.</p>
+</div>
+</div>
+<div class="section" id="how-to-know-if-publication-succeded">
+<h3>How to know if publication succeded?<a class="headerlink" href="#how-to-know-if-publication-succeded" title="Permalink to this headline">¶</a></h3>
+<p>Publication is sucessfull when :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">log.1</span></code> contains the following lines:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>INFO       2020-11-20 07:35:14,870 Created PID connector.
+INFO       2020-11-20 07:35:15,300 Creating dataset: CMIP6.DCPP.CNRM-CERFACS.CNRM-CM6-1.dcppC-ipv-NexTrop-pos.r6i1p1f2.Amon.tas.gr
+INFO       2020-11-20 07:35:15,301 Scanning /data/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/Amon/tas/gr/v20201118/tas_Amon_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_gr_185001-185912.nc
+INFO       2020-11-20 07:35:15,705 Assigned PID to dataset CMIP6.DCPP.CNRM-CERFACS.CNRM-CM6-1.dcppC-ipv-NexTrop-pos.r6i1p1f2.Amon.tas.gr.v20201118: hdl:21.14100/be6dcd80-a95e-3121-af84-16656ad38fb3
+INFO       2020-11-20 07:35:15,706 New dataset version = 20201118
+INFO       2020-11-20 07:35:15,706 Adding file info to database
+INFO       2020-11-20 07:35:15,780 Aggregating variables
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">log.2</span></code> file contains:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>INFO       2020-11-20 07:35:17,404 Created PID connector.
+INFO       2020-11-20 07:35:17,405 Opening connection to RabbitMQ...
+INFO       2020-11-20 07:35:17,415 Connecting to 136.172.11.46:5671 with SSL
+INFO       2020-11-20 07:35:17,560 Writing THREDDS catalog /esg/content/thredds/esgcet/359/CMIP6.DCPP.CNRM-CERFACS.CNRM-CM6-1.dcppC-ipv-NexTrop-pos.r6i1p1f2.Amon.tas.gr.v20201118.xml
+INFO       2020-11-20 07:35:17,723 Connection to RabbitMQ at handle-esgf-trusted.dkrz.de opened... (2020-11-20T07:35:17.723763+00:00)
+INFO       2020-11-20 07:35:17,770 Ready to publish messages to RabbitMQ.
+INFO       2020-11-20 07:35:17,983 Requesting to publish PID for dataset &quot;CMIP6.DCPP.CNRM-CERFACS.CNRM-CM6-1.dcppC-ipv-NexTrop-pos.r6i1p1f2.Amon.tas.gr&quot; (version 20201118) and its files at &quot;esg1.umr-cnrm.fr&quot; (handle hdl:21.14100/be6dcd80-a95e-3121-af84-16656ad38fb3).
+INFO       2020-11-20 07:35:17,994 Writing THREDDS ESG master catalog /esg/content/thredds/esgcet/catalog.xml
+INFO       2020-11-20 07:35:22,821 First message published to RabbitMQ.
+INFO       2020-11-20 07:35:22,870 Received first message confirmation from RabbitMQ.
+INFO       2020-11-20 07:35:35,217 Reinitializing THREDDS server
+INFO       2020-11-20 07:36:37,740 Closing PID module. No pending messages. (2020-11-20T07:36:37.740330+00:00)
+INFO       2020-11-20 07:36:37,741 All messages sent and confirmed. Closing.
+INFO       2020-11-20 07:36:37,741 Closing channel (999): &#39;Normal finish. (not reopen)&#39; on &lt;Channel number=1 OPEN conn=&lt;SelectConnection OPEN socket=(&#39;172.31.13.115&#39;, 41866)-&gt;(&#39;136.172.11.46&#39;, 5671) params=&lt;ConnectionParameters host=handle-esgf-trusted.dkrz.de port=5671 virtual_host=esgf-pid ssl=True&gt;&gt;&gt;
+INFO       2020-11-20 07:36:37,742 Closing connection (999): Normal finish. (not reopen)
+INFO       2020-11-20 07:36:37,742 Connection.close is waiting for 1 channels to close: &lt;SelectConnection CLOSING socket=(&#39;172.31.13.115&#39;, 41866)-&gt;(&#39;136.172.11.46&#39;, 5671) params=&lt;ConnectionParameters host=handle-esgf-trusted.dkrz.de port=5671 virtual_host=esgf-pid ssl=True&gt;&gt;
+INFO       2020-11-20 07:36:37,742 After close down: All messages were published and confirmed.
+INFO       2020-11-20 07:36:37,788 Received &lt;Channel.CloseOk&gt; on &lt;Channel number=1 CLOSING conn=&lt;SelectConnection CLOSING socket=(&#39;172.31.13.115&#39;, 41866)-&gt;(&#39;136.172.11.46&#39;, 5671) params=&lt;ConnectionParameters host=handle-esgf-trusted.dkrz.de port=5671 virtual_host=esgf-pid ssl=True&gt;&gt;&gt;
+INFO       2020-11-20 07:36:37,834 Disconnected from RabbitMQ at handle-esgf-trusted.dkrz.de:5671 (999): Normal finish. (not reopen)
+INFO       2020-11-20 07:36:37,835 Connection to RabbitMQ was closed. Reason: Normal finish. (not reopen).
+INFO       2020-11-20 07:36:37,835 Connection to handle-esgf-trusted.dkrz.de closed.
+INFO       2020-11-20 07:36:37,835 Stopped listening for RabbitMQ events (2020-11-20T07:36:37.835794+00:00).
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>And <code class="docutils literal notranslate"><span class="pre">log.3</span></code> ends with the <code class="docutils literal notranslate"><span class="pre">SUCCESSFUL</span></code> keyword:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>INFO       2020-11-20 07:36:39,476 Publishing: CMIP6.DCPP.CNRM-CERFACS.CNRM-CM6-1.dcppC-ipv-NexTrop-pos.r6i1p1f2.Amon.tas.gr
+INFO       2020-11-20 07:36:39,904   Result: SUCCESSFUL
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>If evreything went well, the <code class="docutils literal notranslate"><span class="pre">.out</span></code> file has <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">retour</span> <span class="pre">0</span></code> for each step:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>:: CV SUCCESS :: /data/cerfacs/CMIP6/DCPP/CNRM-CERFACS/CNRM-CM6-1/dcppC-ipv-NexTrop-pos/r6i1p1f2/Amon/tas/gr/v20201118/tas_Amon_CNRM-CM6-1_dcppC-ipv-NexTrop-pos_r6i1p1f2_gr_185001-185912.nc
+step 1 code retour 0
+&gt;&gt;&gt;
+&gt;&gt;&gt; Step 2. Publish to local Thredds server
+step 2 code retour 0
+&gt;&gt;&gt;
+&gt;&gt;&gt; Step 3. Publish to index node
+step 3 code retour 0
+&gt;&gt;&gt; Finished on :  date
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You may see some warnings or errors in <code class="docutils literal notranslate"><span class="pre">.out</span></code> that are not critical and you can ignore them:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt;&gt;&gt; Step 1. Publish to local postgres database
+WARNING: --create-cim failed:
+
+     Traceback (most recent call last):
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/esgcet/publish/cim.py&quot;, line 38, in create_cim_from_dmap
+          self._create_cim_from_dmap(dmap)
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/esgcet/publish/cim.py&quot;, line 55, in _create_cim_from_dmap
+          self._do_import()
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/esgcet/publish/cim.py&quot;, line 22, in _do_import
+          self.cdf2cim = __import__(&quot;cdf2cim&quot;)
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cdf2cim/__init__.py&quot;, line 35, in &lt;module&gt;
+          from cdf2cim.io_manager import dump as _dump
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cdf2cim/io_manager.py&quot;, line 20, in &lt;module&gt;
+          import cf
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cf/__init__.py&quot;, line 101, in &lt;module&gt;
+          from .variable             import Variable
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cf/variable.py&quot;, line 19, in &lt;module&gt;
+          from .cfdatetime   import dt
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cf/cfdatetime.py&quot;, line 28, in &lt;module&gt;
+          from .units     import Units
+        File &quot;/usr/local/conda/envs/esgf-pub/lib/python2.7/site-packages/cf/units.py&quot;, line 218, in &lt;module&gt;
+          assert(0 == _ut_unmap_symbol_to_unit(_ut_system, _c_char_p(&#39;Sv&#39;), _UT_ASCII))
+      AssertionError
+
+Continuing after --create-cim failure:
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You can also ignore metadata errors in the <code class="docutils literal notranslate"><span class="pre">.err</span></code> file:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error reading units system
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: creating dimlessnew base unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping dimless &#39;eq&#39; unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: creating dimless unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping dimless unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error creating percent unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping percent unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: creating psuunit unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping psu unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: creating dimless unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping PSS-78 unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: creating Practical Salinty Scale 78 unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+C Traceback:
+! In function:
+
+!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+! Error: Udunits: Error mapping Practical Salinity Scale 78 unit
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+real    1m27.360s
+user    0m16.068s
+sys     0m8.478s
+</pre></div>
+</div>
+</div>
+<div class="section" id="how-to-verify-that-data-are-visible-on-esgf">
+<h3>How to verify that data are visible on ESGF?<a class="headerlink" href="#how-to-verify-that-data-are-visible-on-esgf" title="Permalink to this headline">¶</a></h3>
+<div class="admonition-todo admonition" id="id3">
+<p class="admonition-title">Todo</p>
+<p>Doc: insert ESGF Search Interface snapshot + CMIP6 data holding</p>
+</div>
+</div>
+<div class="section" id="how-to-cure-failed-publications">
+<h3>How to cure failed publications?<a class="headerlink" href="#how-to-cure-failed-publications" title="Permalink to this headline">¶</a></h3>
+<p>Sometimes, publication of datasets failed whereas it shoud not (no metadata error), due to THREDDS catalog failure, TOMCAT server bad response, concurent access to Solr Index, etc. When publication have been performed with publication scripts prior to 4 August 2021, they were erroneousely considered as done (<code class="docutils literal notranslate"><span class="pre">.DONE</span></code> log file created). To resubmit to publication failed datasets, the script <code class="docutils literal notranslate"><span class="pre">search_failed_pub.sh</span></code> was developped. After 4 August 2021, a success test have been added to the publication workflow and this curation should no longer be necessary (to check):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>    commit 9a1894422bd3a57effefaeb5a6292dd19b2e9486 (HEAD -&gt; master, origin/master, origin/HEAD)
+    Author: Marie-Pierre Moine &lt;moine@cerfacs.fr&gt;
+    Date:   Wed Aug 4 11:38:08 2021 +0200
+
+add a SUCCESSFUL test in publication.sh
+</pre></div>
+</div>
+<p>What this script does is, for a given CMIP6 experiment (all members), look for datasets whose publication failed, delete the associated <code class="docutils literal notranslate"><span class="pre">.DONE</span></code> log files and build the list of the corresponding mapfiles. The experiment whose publication is to restore is defined in a configuration file, for instance <code class="docutils literal notranslate"><span class="pre">config_PAMIP_pdSST-pdSIC.txt</span></code> :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#!/bin/bash
+# MP. Moine - Juillet 2021
+#
+
+#--- 1. CONFIGURATION
+
+dry_run=&quot;false&quot;
+MIP_ERA=CMIP6
+MIP=PAMIP
+MODEL=CNRM-CM6-1
+EXPERIMENT=pdSST-pdSIC
+FIRST_MEMBER=1
+LAST_MEMBER=300
+VARIANT=i1p1f2
+</pre></div>
+</div>
+<p>To look for the failed datasets for the given experiment (all members), simply run the <code class="docutils literal notranslate"><span class="pre">search_failed_pub.sh</span></code> script:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/cerfacs_mpm/sources/Esg_Publish/curation
+<span class="gp">$</span> ln -sf config_PAMIP_pdSST-pdSIC.txt config.txt
+<span class="gp">$</span> ./search_failed_pub.sh
+</pre></div>
+</div>
+<p>The list of mapfiles to resubmit to publication is <code class="docutils literal notranslate"><span class="pre">list_FAILED_MAPFILES_UNIQ.txt</span></code>, created under:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/cerfacs_mpm/workdir/esg_publish/curation/CMIP6/PAMIP/CNRM-CM6-1_pdSST-pdSIC_r1-300i1p1f2
+<span class="gp">$</span> cat list_FAILED_MAPFILES_UNIQ.txt
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/pr</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/psl</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/tas</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/uas</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/vas</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/6hrPlev/zg1000</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/AERday/zg500</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/CFday/ps</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/day/clt</span>
+<span class="go">/mapfile/cerfacs/CMIP6/PAMIP/CNRM-CERFACS/CNRM-CM6-1/pdSST-pdSIC/r104i1p1f2/day/hfls</span>
+<span class="go">[...]</span>
+</pre></div>
+</div>
+<p>To resubmit these mapfiles to publication:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/cerfacs_mpm/sources/Esg_Publish
+<span class="gp">$</span> cp /home/esgpub/cerfacs_mpm/workdir/esg_publish/curation/CMIP6/PAMIP/CNRM-CM6-1_pdSST-pdSIC_r1-300i1p1f2/list_FAILED_MAPFILES_UNIQ.txt pool_topub.in
+<span class="gp">$</span> nohup ./pool_publication_ds &gt;/dev/null <span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">pool_publication_ds</span></code> is for publishing at the dataset level (one dataset by one, and not a the granularity of the table).</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>Be careful not to have another classical <cite>per table</cite> publication <code class="docutils literal notranslate"><span class="pre">pool_publication</span></code> running before overwitting <cite>pool_topub.in</cite> by <cite>list_FAILED_MAPFILES_UNIQ.txt</cite>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can append on thy fly, while running, the list <cite>pool_topub.in</cite> with mapfiles for another experiment by using <cite>cat &gt;&gt;</cite> instead of <cite>cp</cite></p>
+</div>
+<p>To verify if the curation process is correctly finished, just run the <code class="docutils literal notranslate"><span class="pre">search_failed_pub.sh</span></code> script once again. Repeat the operation the operation <cite>search failed + publish</cite> untill the <code class="docutils literal notranslate"><span class="pre">list_FAILED_MAPFILES_UNIQ.txt</span></code> file is empty if using a publication script prior to 4 August 2021.</p>
+</div>
+</div>
+<div class="section" id="special-publication-of-cnrm-simulations">
+<h2>Special : Publication of CNRM simulations<a class="headerlink" href="#special-publication-of-cnrm-simulations" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="special_cnrm_pub.html">Special CNRM publication</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="special_cnrm_pub.html" class="btn btn-neutral float-right" title="Spécial Publication de données CNRM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../Build_Mapfiles/main.html" class="btn btn-neutral float-left" title="How to buid the mapfiles?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

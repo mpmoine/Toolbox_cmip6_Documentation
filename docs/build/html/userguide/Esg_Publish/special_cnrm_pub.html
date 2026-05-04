@@ -1,0 +1,604 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Spécial Publication de données CNRM &mdash; ToolBox_cmip6 0.0.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+
+  
+  
+  
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="How to unpublish data from ESGF?" href="../Esg_UnPublish/main.html" />
+    <link rel="prev" title="How to Publish on ESGF?" href="main.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../index.html" class="icon icon-home" alt="Documentation Home"> ToolBox_cmip6
+          
+
+          
+          </a>
+
+          
+            
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Remonte_Hendrix/main.html">Get data from hendrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Quality_Control/main.html">Quality control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Post_Processing/main.html">Fixing errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Data_Catalog/main.html">Build a data catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Upload_Jasmin/main.html">Upload on Jasmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Build_Mapfiles/main.html">Build mapfiles</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="main.html">Publish on ESGF</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="main.html#principle">Principle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#prerequisits">Prerequisits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#connect-on-the-esgf-cnrm-datanode">Connect on the ESGF-CNRM datanode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#publish-using-the-automatic-pooling-method">Publish using the automatic/pooling method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#publish-using-the-manual-method">Publish using the manual method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#how-it-works-backstage">How it works backstage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#faqs">FAQs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="main.html#special-publication-of-cnrm-simulations">Special : Publication of CNRM simulations</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Special CNRM publication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#engagements">Engagements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mode-operatoire">Mode opératoire</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mise-en-oeuvre-un-exemple-de-publication-cordex">Mise en oeuvre : un exemple de publication CORDEX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mise-en-oeuvre-un-exemple-de-publication-cmip6">Mise en oeuvre : un exemple de publication CMIP6</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Esg_UnPublish/main.html">UnPublish from ESGF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licence.html">Licence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ToolBox_cmip6</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+        
+          <li><a href="../index.html">&lt;no title&gt;</a> &raquo;</li>
+        
+          <li><a href="main.html">How to Publish on ESGF?</a> &raquo;</li>
+        
+      <li>Spécial Publication de données CNRM</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../_sources/userguide/Esg_Publish/special_cnrm_pub.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="special-publication-de-donnees-cnrm">
+<h1>Spécial Publication de données CNRM<a class="headerlink" href="#special-publication-de-donnees-cnrm" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="engagements">
+<h2>Engagements<a class="headerlink" href="#engagements" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p>a1. Marie-Pierre ne prend pas d’engagement sur la dépublication/republication de simulations CNRM existantes.</p></li>
+<li><p>a2. En cas d’erreur à la publication, Marie-Pierre sollicitera l’IPSL ou Eric si le problème est dû au processus de publication ou le responsable du compte <code class="docutils literal notranslate"><span class="pre">mgie002</span></code> si c’est un problème de métadonnée afin qu’il effectue un post-traitement correctif.</p></li>
+</ul>
+</div>
+<div class="section" id="mode-operatoire">
+<h2>Mode opératoire<a class="headerlink" href="#mode-operatoire" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="b-mode-operatoire-publication-cordex">
+<h3>b. mode opératoire publication CORDEX<a class="headerlink" href="#b-mode-operatoire-publication-cordex" title="Permalink to this headline">¶</a></h3>
+<ul class="simple">
+<li><p>b1. dépôt des simulations à publier sur serveurs esg-data* sous <code class="docutils literal notranslate"><span class="pre">/data/cnrm/depot/CORDEX</span></code> par Florence qui donne ensuite le feu vert de publication à MPM par mail</p></li>
+<li><p>b2. calcul des mapfile (par MPM) sur serveur <code class="docutils literal notranslate"><span class="pre">esg-data2</span></code> avec compte <code class="docutils literal notranslate"><span class="pre">esgpub</span></code> (Marie-Pierre redonne sa clé publique à Eric pour accès à esg-data2) grâce au script <code class="docutils literal notranslate"><span class="pre">prep_cordex.sh</span></code> lancé après dépôt fichier <code class="docutils literal notranslate"><span class="pre">ok</span></code> habituel (n° de version) :</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> sh prep_cordex.sh
+</pre></div>
+</div>
+<p>b3. publication (par MPM) sur serveur <code class="docutils literal notranslate"><span class="pre">esg1</span></code> avec compte <code class="docutils literal notranslate"><span class="pre">esgpub</span></code> :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">export</span> <span class="nv">PROJECT</span><span class="o">=</span>cordex
+<span class="gp">$</span> sh publication.sh &lt;path_to_mapfile_directory&gt;
+</pre></div>
+</div>
+</div>
+<div class="section" id="c-mode-operatoire-publication-cmip6">
+<h3>c. mode opératoire publication CMIP6<a class="headerlink" href="#c-mode-operatoire-publication-cmip6" title="Permalink to this headline">¶</a></h3>
+<ul class="simple">
+<li><p>c1. transfert des données à publier du compte Hendrix du simulanceur sur le compte Hendrix <code class="docutils literal notranslate"><span class="pre">mgie002</span></code> (nécessité d’identifier un collègue GMGEC reprenant la responsabilité du compte mgie002, transfert des données à réaliser avec commande <code class="docutils literal notranslate"><span class="pre">smove</span></code> fournie par la DSI et seulement disponible pour ce compte mgie002)</p></li>
+<li><p>c2. transfert des données du compte Hendrix <code class="docutils literal notranslate"><span class="pre">mgie002</span></code> vers répertoire <code class="docutils literal notranslate"><span class="pre">/data/cnrm/depot/CMIP6</span></code> des serveurs <code class="docutils literal notranslate"><span class="pre">esg-data*</span></code> (par responsable du compte mgie002 qui donne ensuite le feu vert de publication à MPM par mail)</p></li>
+<li><p>c3. calcul des mapfile (par MPM) sur serveur <code class="docutils literal notranslate"><span class="pre">esg-data1</span></code> avec compte esgpub grâce au script <code class="docutils literal notranslate"><span class="pre">prep_cmip.sh</span></code> lancé après dépôt fichier <code class="docutils literal notranslate"><span class="pre">ok</span></code> habituel (n° de version) :</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> sh prep_cmip.sh
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>c4. publication (par MPM) sur serveur <code class="docutils literal notranslate"><span class="pre">esg1</span></code> avec compte <code class="docutils literal notranslate"><span class="pre">esgpub</span></code> :</p></li>
+</ul>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">export</span> <span class="nv">PROJECT</span><span class="o">=</span>cmip6
+<span class="gp">    $</span> sh publication.sh &lt;path_to_mapfile_directory&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="mise-en-oeuvre-un-exemple-de-publication-cordex">
+<h2>Mise en oeuvre : un exemple de publication CORDEX<a class="headerlink" href="#mise-en-oeuvre-un-exemple-de-publication-cordex" title="Permalink to this headline">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>L’intégrité des fichiers pour chaque dataset (fichiers non corrompus et jeu complet) est garantie par la personne responsable du dépôt des données dans le répertoire de dépôt <code class="docutils literal notranslate"><span class="pre">/data/cnrm/depot/CORDEX</span></code></p>
+</div>
+<div class="section" id="reperage-des-donnees-a-publier">
+<h3>1. Repérage des données à publier<a class="headerlink" href="#reperage-des-donnees-a-publier" title="Permalink to this headline">¶</a></h3>
+<p>Identifier les tables sur le dépôt (ici celui de CORDEX) :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CORDEX
+<span class="gp">$</span> ls -1 *.nc <span class="p">|</span>cut -d<span class="s2">&quot;_&quot;</span> -f <span class="m">8</span> <span class="p">|</span>sort -u
+<span class="go">1hr</span>
+<span class="go">3hr</span>
+<span class="go">6hr</span>
+</pre></div>
+</div>
+<p>Vérifier sur ESGF que la simulation déposée, en l’occurrence <code class="docutils literal notranslate"><span class="pre">EUR-11_MOHC-HadGEM2-ES_rcp85_r1i1p1_CNRM-ALADIN63_v1</span></code> n’a pas déjà été <em>partiellement publiée</em>. Si c’est le cas, repérer le numéro de version et le mettre dans un fichier nommé <code class="docutils literal notranslate"><span class="pre">ok</span></code> (fichier qui doit être localisé dans le dépôt).</p>
+<p>Ici on est dans ce cas de publication partielle de cette simulation, et le numéro de version est : <code class="docutils literal notranslate"><span class="pre">20191004</span></code></p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CORDEX
+<span class="gp">$</span> <span class="nb">echo</span> <span class="s2">&quot;20191004&quot;</span> &gt; ok
+</pre></div>
+</div>
+<p>Avant cette publication, il y avait déjà 150 datasets sur l’ESGF pour cette simulation (publiés par Laurent F.)</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>La publication que l’on s’aprête à effectuer est donc une <em>publication complémentaire</em>. Qui plus est des variables des tables <em>(1hr, 3hr, 6hr)</em> ont déjà été publiées, ce qui nous obligera à donner les ordres de publication à la granularité du dataset (et non de la table).</p>
+</div>
+</div>
+<div class="section" id="generation-des-mapfiles">
+<h3>2. Génération des mapfiles<a class="headerlink" href="#generation-des-mapfiles" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>On est maintenant prêt à générer les mapfiles pour l’ensemble des données du dépôt.</p>
+</div></blockquote>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>La génération des mapfile CORDEX doit être impérativement être faite sur <code class="docutils literal notranslate"><span class="pre">esg-data2</span></code></p>
+</div>
+<p>Lancement de la génération des mapfiles :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub
+<span class="gp">$</span> nohup  ./prep_cordex.sh &gt;/dev/null <span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>Le script <code class="docutils literal notranslate"><span class="pre">prep_cordex.sh</span></code> (situé sur le HOME de esg-data2) va automatiquement <em>consommer</em> les données présentes dans le dépôt CORDEX, mettre les données à la DRS dans le répertoire <code class="docutils literal notranslate"><span class="pre">data</span></code> :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/
+</pre></div>
+</div>
+<p>et généner les mapfiles dans le répertoire <code class="docutils literal notranslate"><span class="pre">mapfiles</span></code> :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/
+</pre></div>
+</div>
+</div>
+<div class="section" id="verification-que-la-generation-des-mapfiles-s-est-bien-passee">
+<h3>3.Vérification que la génération des mapfiles s’est bien passée<a class="headerlink" href="#verification-que-la-generation-des-mapfiles-s-est-bien-passee" title="Permalink to this headline">¶</a></h3>
+<p>Une fois les mapfiles générés, il faut vérifier que le répertoire de dépôt est bien vide et, le cas échéant, supprimer le fichier <code class="docutils literal notranslate"><span class="pre">ok</span></code></p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CORDEX
+<span class="gp">$</span> rm ok
+</pre></div>
+</div>
+<p>Et également contrôler que le nombre de datasets</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1
+<span class="gp">$</span> find */* -maxdepth <span class="m">0</span> -type d -ctime -7 <span class="p">|</span>wc -l
+<span class="go">51</span>
+</pre></div>
+</div>
+<p>Correspond au nombre de mapfiles :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data2
+<span class="gp">$</span> <span class="nb">cd</span> /mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1
+<span class="gp">$</span> find . -name <span class="s2">&quot;*.map*&quot;</span> -ctime -7 <span class="p">|</span>wc -l
+<span class="go">51</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On effectue ici les contrôles sur les fichiers de mapfiles et répertoires data crées il y a moins de 7 jours, car cette opération intervient plus d’une semaine après la dernière. Ce sera bien sûr à adapter au cas par cas.</p>
+</div>
+</div>
+<div class="section" id="publication">
+<h3>4. Publication<a class="headerlink" href="#publication" title="Permalink to this headline">¶</a></h3>
+<p>Pour publier l’ensemble de ces 51 nouveaux datasets, on commence par créer la liste des mapfiles à publier (là encore la règle <em>moins de 7 jours</em> à adapter), <code class="docutils literal notranslate"><span class="pre">listof_mapfiles.TOPUB</span></code> puis, on va boucler sur cette liste, en extrayant automatiquement le <code class="docutils literal notranslate"><span class="pre">&lt;path_to_mapfiles&gt;</span></code>, à la granularité du dataset.</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub
+<span class="gp">$</span> find /mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1  -name <span class="s2">&quot;*.map*&quot;</span> -ctime -7 &gt; listof_mapfiles.TOPUB
+<span class="gp">$</span> <span class="k">while</span> <span class="nb">read</span> map <span class="p">;</span> <span class="k">do</span> <span class="nv">path2map</span><span class="o">=</span><span class="si">${</span><span class="nv">map</span><span class="p">%%/v20191004*</span><span class="si">}</span> <span class="p">;</span> <span class="nb">echo</span> <span class="nv">$path2map</span> <span class="p">;</span> <span class="k">done</span> &lt; listof_mapfiles.TOPUB
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/hus200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/hus500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/hus700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/hus850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/hus925</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ta200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ta500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ta700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ta850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ta925</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ua200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ua500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ua700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ua850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/ua925</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/va200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/va500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/va700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/va850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/va925</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/zg200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/zg500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/zg700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/zg850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/6hr/zg925</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/1hr/ua100m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/1hr/va100m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/hus50m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ta50m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua100m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua150m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua200m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua250m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua50m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/ua700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va100m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va150m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va200m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va250m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va50m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/va700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg100m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg150m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg200m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg200</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg250m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg500</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg50m</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg700</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg850</span>
+<span class="go">/mapfile/cnrm/CORDEX/output/EUR-11/CNRM/MOHC-HadGEM2-ES/rcp85/r1i1p1/CNRM-ALADIN63/v1/3hr/zg925</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>La publication se passe obligatoirement sur <code class="docutils literal notranslate"><span class="pre">esg1</span></code></p>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">export</span> <span class="nv">PROJECT</span><span class="o">=</span>cordex <span class="p">;</span> <span class="k">while</span> <span class="nb">read</span> map <span class="p">;</span> <span class="k">do</span> <span class="nv">path2map</span><span class="o">=</span><span class="si">${</span><span class="nv">map</span><span class="p">%%/v20191004*</span><span class="si">}</span> <span class="p">;</span> <span class="nb">echo</span> <span class="nv">$path2map</span> <span class="p">;</span> publication.sh <span class="nv">$path2map</span> <span class="p">;</span> <span class="o">[</span> <span class="nv">$?</span> -eq <span class="m">0</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="nv">$map</span> &gt;&gt; listof_mapfiles.PUB <span class="p">;</span> <span class="k">done</span> &lt; listof_mapfiles.TOPUB
+</pre></div>
+</div>
+</div>
+<div class="section" id="verifier-que-la-publication-sest-bien-passee">
+<h3>5. Vérifier que la publication s’est bien passée<a class="headerlink" href="#verifier-que-la-publication-sest-bien-passee" title="Permalink to this headline">¶</a></h3>
+<p>On inspecte les derniers log files en date (pas facile car dans le répertoire <code class="docutils literal notranslate"><span class="pre">logs/</span></code> contient les logs à plat de toutes les publications effectuées à ce jour)</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/logs
+<span class="gp">$</span> <span class="k">for</span> f in <span class="sb">`</span>find . -maxdepth <span class="m">1</span> -name <span class="s2">&quot;log.*.3&quot;</span> -ctime -1<span class="sb">`</span> <span class="p">;</span> <span class="k">do</span> grep <span class="s2">&quot;Result: SUCCESSFUL&quot;</span> <span class="nv">$f</span> <span class="p">;</span> <span class="k">done</span> <span class="p">|</span>wc -l
+<span class="go">51</span>
+</pre></div>
+</div>
+<p>Les 51 datasets sont bien <code class="docutils literal notranslate"><span class="pre">SUCCESSFUL</span></code>.</p>
+<p>Il faut attendre 1h ou 2h avant de les voir apparaître sur le portail ESGF/CORDEX: <a class="reference external" href="https://esgf-node.ipsl.upmc.fr/search/cordex-ipsl/">https://esgf-node.ipsl.upmc.fr/search/cordex-ipsl/</a>. On pourra constater que le nombre de dataset publiés pour cette simulation passe bien de 150 à 201(=150+51).</p>
+</div>
+</div>
+<div class="section" id="mise-en-oeuvre-un-exemple-de-publication-cmip6">
+<h2>Mise en oeuvre : un exemple de publication CMIP6<a class="headerlink" href="#mise-en-oeuvre-un-exemple-de-publication-cmip6" title="Permalink to this headline">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>L’intégrité des fichiers pour chaque dataset (fichiers non corrompus et jeu complet) est garantie par la personne responsable du dépôt des données dans le répertoire de dépôt <code class="docutils literal notranslate"><span class="pre">/data/cnrm/depot/CMIP6</span></code></p>
+</div>
+<div class="section" id="id1">
+<h3>1. Repérage des données à publier<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h3>
+<p>Identifier les tables sur le dépôt (ici celui de CMIP6) :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data1
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CMIP6
+<span class="gp">$</span> ls -1 *.nc <span class="p">|</span>cut -d<span class="s2">&quot;_&quot;</span> -f <span class="m">8</span> <span class="p">|</span>sort -u
+<span class="go">SIday</span>
+<span class="go">SImon</span>
+</pre></div>
+</div>
+<p>Vérifier sur ESGF que la simulation déposée, en l’occurrence <code class="docutils literal notranslate"><span class="pre">CNRM-CM6-1_piControl_r1i1p1f2</span></code> n’a pas déjà été <em>partiellement publiée</em>. Si c’est le cas, repérer le numéro de version et le mettre dans un fichier nommé <code class="docutils literal notranslate"><span class="pre">ok</span></code> (fichier qui doit être localisé dans le dépôt).</p>
+<p>Ici on est dans ce cas de publication partielle de cette simulation, et le numéro de version est : <code class="docutils literal notranslate"><span class="pre">20180814</span></code></p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data1
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CMIP6
+<span class="gp">$</span> <span class="nb">echo</span> <span class="s2">&quot;20180814&quot;</span> &gt; ok
+</pre></div>
+</div>
+<p>Avant cette publication, il y avait déjà 300 datasets sur l’ESGF pour cette simulation (publiés par Laurent F.)</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>La publication que l’on s’aprête à effectuer est donc une <em>publication complémentaire</em>. Aucune variables des tables <em>(SImon, SIday)</em> n’ont été publiées : on pourrait donc donner les ordres de publication à la granularité du table, mais on le fera quand même, par prudence, à la granularité du dataset.</p>
+</div>
+</div>
+<div class="section" id="id2">
+<h3>2. Génération des mapfiles<a class="headerlink" href="#id2" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>On est maintenant prêt à générer les mapfiles pour l’ensemble des données du dépôt.</p>
+</div></blockquote>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>La génération des mapfile CMIP6 doit être impérativement être faite sur <code class="docutils literal notranslate"><span class="pre">esg-data1</span></code></p>
+</div>
+<p>Lancement de la génération des mapfiles :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub
+<span class="gp">$</span> ./prep_cmip6.sh
+</pre></div>
+</div>
+<p>Le script <code class="docutils literal notranslate"><span class="pre">prep_cmip6.sh</span></code> (situé sur le HOME de esg-data1) va automatiquement <em>consommer</em> les données présentes dans le dépôt CMIP6, mettre les données à la DRS dans le répertoire <code class="docutils literal notranslate"><span class="pre">data</span></code> :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/data/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2
+</pre></div>
+</div>
+<p>et généner les mapfiles dans le répertoire <code class="docutils literal notranslate"><span class="pre">mapfiles</span></code> :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2
+</pre></div>
+</div>
+</div>
+<div class="section" id="id3">
+<h3>3.Vérification que la génération des mapfiles s’est bien passée<a class="headerlink" href="#id3" title="Permalink to this headline">¶</a></h3>
+<p>Une fois les mapfiles générés, il faut vérifier que le répertoire de dépôt est bien vide et, le cas échéant, supprimer le fichier <code class="docutils literal notranslate"><span class="pre">ok</span></code></p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data1
+<span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/depot/CMIP6
+<span class="gp">$</span> rm ok
+</pre></div>
+</div>
+<p>Et également contrôler que le nombre de datasets</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> <span class="nb">cd</span> /data/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2
+<span class="gp">$</span> find */* -maxdepth <span class="m">0</span> -type d -ctime -7 <span class="p">|</span>wc -l
+<span class="go">6</span>
+</pre></div>
+</div>
+<p>Correspond au nombre de mapfiles :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg-data1
+<span class="gp">$</span> <span class="nb">cd</span> /mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2
+<span class="gp">$</span> find . -name <span class="s2">&quot;*.map*&quot;</span> -ctime -7 <span class="p">|</span>wc -l
+<span class="go">6</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On effectue ici les contrôles sur les fichiers de mapfiles et répertoires data crées il y a moins de 7 jours, car cette opération intervient plus d’une semaine après la dernière. Ce sera bien sûr à adapter au cas par cas.</p>
+</div>
+</div>
+<div class="section" id="id4">
+<h3>4. Publication<a class="headerlink" href="#id4" title="Permalink to this headline">¶</a></h3>
+<p>Pour publier l’ensemble de ces 6 nouveaux datasets, on commence par créer la liste des mapfiles à publier (là encore la règle <em>moins de 7 jours</em> à adapter), <code class="docutils literal notranslate"><span class="pre">listof_mapfiles.TOPUB</span></code> puis, on va boucler sur cette liste, en extrayant automatiquement le <code class="docutils literal notranslate"><span class="pre">&lt;path_to_mapfiles&gt;</span></code>, à la granularité du dataset.</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub
+<span class="gp">$</span> find /mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2  -name <span class="s2">&quot;*.map*&quot;</span> -ctime -7 &gt; listof_mapfiles.TOPUB
+<span class="gp">$</span> <span class="k">while</span> <span class="nb">read</span> map <span class="p">;</span> <span class="k">do</span> <span class="nv">path2map</span><span class="o">=</span><span class="si">${</span><span class="nv">map</span><span class="p">%%/v20180814*</span><span class="si">}</span> <span class="p">;</span> <span class="nb">echo</span> <span class="nv">$path2map</span> <span class="p">;</span> <span class="k">done</span> &lt; listof_mapfiles.TOPUB
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SIday/siconc/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SIday.siconc.gn.v20180814.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SImon/siconc/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SImon.siconc.gn.v20180814.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SImon/siextentn/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SImon.siextentn.gn.v20180814.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SImon/siextents/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SImon.siextents.gn.v20180814.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SImon/simass/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SImon.simass.gn.v20180814.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/piControl/r1i1p1f2/SImon/sivol/gn/v20180814/CMIP6.CMIP.CNRM-CERFACS.CNRM-CM6-1.piControl.r1i1p1f2.SImon.sivol.gn.v20180814.map</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>La publication se passe obligatoirement sur <code class="docutils literal notranslate"><span class="pre">esg1</span></code></p>
+</div>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">export</span> <span class="nv">PROJECT</span><span class="o">=</span>cmip6 <span class="p">;</span> <span class="k">while</span> <span class="nb">read</span> map <span class="p">;</span> <span class="k">do</span> <span class="nv">path2map</span><span class="o">=</span><span class="si">${</span><span class="nv">map</span><span class="p">%%/v20180814*</span><span class="si">}</span> <span class="p">;</span> <span class="nb">echo</span> <span class="nv">$path2map</span> <span class="p">;</span> publication.sh <span class="nv">$path2map</span> <span class="p">;</span> <span class="o">[</span> <span class="nv">$?</span> -eq <span class="m">0</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="nv">$map</span> &gt;&gt; listof_mapfiles.PUB <span class="p">;</span> <span class="k">done</span> &lt; listof_mapfiles.TOPUB
+</pre></div>
+</div>
+</div>
+<div class="section" id="id5">
+<h3>5. Vérifier que la publication s’est bien passée<a class="headerlink" href="#id5" title="Permalink to this headline">¶</a></h3>
+<p>On inspecte les derniers log files en date (pas facile car dans le répertoire <code class="docutils literal notranslate"><span class="pre">logs/</span></code> contient les logs à plat de toutes les publications effectuées à ce jour)</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/logs
+<span class="gp">$</span> <span class="k">for</span> f in <span class="sb">`</span>find . -maxdepth <span class="m">1</span> -name <span class="s2">&quot;log.*.3&quot;</span> -ctime -1<span class="sb">`</span> <span class="p">;</span> <span class="k">do</span> grep <span class="s2">&quot;Result: SUCCESSFUL&quot;</span> <span class="nv">$f</span> <span class="p">;</span> <span class="k">done</span> <span class="p">|</span>wc -l
+<span class="go">51</span>
+</pre></div>
+</div>
+<p>Les 6 datasets sont bien <code class="docutils literal notranslate"><span class="pre">SUCCESSFUL</span></code>.</p>
+<p>Il faut parfois attendre 1h ou 2h avant de les voir apparaître sur le portail ESGF/CMIP6: <a class="reference external" href="https://esgf-node.ipsl.upmc.fr/search/cmip6-ipsl/">https://esgf-node.ipsl.upmc.fr/search/cmip6-ipsl/</a>. On pourra constater que le nombre de dataset publiés pour cette simulation passe bien de 300 à 306(=300+6).</p>
+<p>Si jamais la publication n’a pas fini d’écluser toute la liste <code class="docutils literal notranslate"><span class="pre">listof_mapfiles.TOPUB</span></code> pour une raison ou pour une autre (ex. interruption réseau), repérer le dernier dataset publié corretement (dans l’exemple ci-dessous, <code class="docutils literal notranslate"><span class="pre">ta_Amon</span></code>) :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span> ssh esg1
+<span class="gp">$</span> <span class="nb">cd</span> /home/esgpub/logs
+<span class="gp">$</span> <span class="k">for</span> f in <span class="sb">`</span>find . -maxdepth <span class="m">1</span> -name <span class="s2">&quot;log.*.3&quot;</span> -ctime -1<span class="sb">`</span> <span class="p">;</span> <span class="k">do</span> grep -B <span class="m">1</span> <span class="s2">&quot;Result: SUCCESSFUL&quot;</span> <span class="nv">$f</span> <span class="p">;</span> <span class="k">done</span>
+<span class="go">INFO       2022-02-17 17:19:21,898 Publishing: CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.sfcWind.gr</span>
+<span class="go">INFO       2022-02-17 17:19:22,432   Result: SUCCESSFUL</span>
+<span class="go">INFO       2022-02-17 17:20:29,241 Publishing: CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.ta.gr</span>
+<span class="go">INFO       2022-02-17 17:20:29,767   Result: SUCCESSFUL</span>
+</pre></div>
+</div>
+<p>Alors qu’il restait encore 12 datasets à publier après <code class="docutils literal notranslate"><span class="pre">ta_Amon</span></code> :</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="go">[...]</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/sbl/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.sbl.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/sfcWind/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.sfcWind.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/ta/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.ta.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/tas/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.tas.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/tasmax/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.tasmax.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/tasmin/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.tasmin.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/tauu/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.tauu.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/tauv/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.tauv.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/ts/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.ts.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/ua/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.ua.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/uas/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.uas.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/va/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.va.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/vas/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.vas.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/wap/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.wap.gr.v20200117.map</span>
+<span class="go">/mapfile/cnrm/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r6i1p1f2/Amon/zg/gr/v20200117/CMIP6.CMIP.CNRM-CERFACS.CNRM-ESM2-1.historical.r6i1p1f2.Amon.zg.gr.v20200117.map</span>
+</pre></div>
+</div>
+<p>Il faut réitérer la commande de publication en l’appliquant sur cette liste complémentaire, <code class="docutils literal notranslate"><span class="pre">listof_mapfiles.TOPUB</span></code> constituée cette fois des seuls 12 derniers mapfiles (de <code class="docutils literal notranslate"><span class="pre">tas_Amon</span></code> à <code class="docutils literal notranslate"><span class="pre">zg_Amon</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette reprise pourrait être automatisée, mais étant donné que cette publication pour le CNRM est faite au Cerfacs de façon assez ponctuelle, cela n’a pas été jugé utile.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../Esg_UnPublish/main.html" class="btn btn-neutral float-right" title="How to unpublish data from ESGF?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="main.html" class="btn btn-neutral float-left" title="How to Publish on ESGF?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        
+        &copy; Copyright 2020, Marie-Pierre Moine
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
